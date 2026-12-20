@@ -1,0 +1,14 @@
+🏁 Bilan de mon Architecture Multi-Agents
+J'ai maintenant un système complet et modulaire :
+
+Entrée (API Gateway) : Valide la requête.
+
+Middleware (Cache Agent) : Économise des ressources.
+
+Stratégie (Planner Agent) : Choisit les meilleurs outils.
+
+Action (Retriever Agent) : Extrait les faits (Neo4j) et le texte (FAISS).
+
+Expertise (Analyst Agent) : Évalue les risques.
+
+Sortie (Reporter Agent) : Communique les résultats.

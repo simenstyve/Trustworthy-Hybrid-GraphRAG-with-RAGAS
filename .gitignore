@@ -1,0 +1,42 @@
+venv/
+__pycache__/
+*.pyc
+.git
+.neo4j
+output/
+data/raw/
+data/processed/*.pkl
+data/processed/*.bin
+node_modules/
+.env
+
+# Documentation personnelle
+docs/*.docx
+docs/*.pdf
+
+cat >> .gitignore <<'EOF'
+
+# macOS
+.DS_Store
+**/.DS_Store
+__MACOSX/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Runtime / local state
+logs/
+data/memory/
+agents/memory/
+
+# Zenodo release package
+Trustworthy_Hybrid_GraphRAG.zip
+Trustworthy_Hybrid_GraphRAG/
+EOF
+
+# Manuscript / submission material
+docs/Knowledge-Based Systems/
+
+# Local or intermediate evaluation artifacts
+evaluation/datasets/ground_truth3.json

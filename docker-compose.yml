@@ -1,0 +1,116 @@
+# =============================================================================
+# 🧐 POURQUOI CETTE STRUCTURE EST "STRONG PRODUCTION READY" ?
+# =============================================================================
+#
+# 1. Healthcheck Chain (Orchestration Intelligente) :
+#    - L'API ne démarre pas tant que Redis et Neo4j ne sont pas PRÊTS (Up).
+#    - Cela évite les crashes au démarrage dus à des connexions refusées,
+#      une erreur classique en déploiement Cloud.
+#
+# 2. Persistance des Données (Volumes) :
+#    - Les données Neo4j sont stockées dans un volume nommé. Si tu arrêtes
+#      ton conteneur pour mettre à jour ton code, ton graphe de
+#      connaissances n'est pas effacé.
+#
+# 3. Isolation Réseau (Network Bridge) :
+#    - Tes services communiquent dans un réseau privé 'aiddata_network'.
+#    - Seul le port 8000 est réellement nécessaire pour l'utilisateur final.
+#      Les bases de données sont protégées de l'extérieur par défaut.
+# =============================================================================
+
+version: '3.8'
+
+services:
+  # 1. L'API Gateway (Ton code Python)
+  api:
+    build: .
+    container_name: aiddata_api
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s # Laisse 20s au modèle d'IA pour se charger en RAM
+    volumes:
+      - .:/app  # Monte ton code local dans le conteneur pour un développement rapide
+      - /Users/styvesimen/.cache/huggingface:/root/.cache/huggingface
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - ENV=production
+      - REDIS_HOST=redis
+      - NEO4J_URI=bolt://neo4j:7687
+    depends_on:
+      redis:
+        condition: service_healthy
+      neo4j:
+        condition: service_healthy
+    networks:
+      - aiddata_network
+
+  # 2. Redis Stack (Cache Sémantique + Vector Search)
+  redis:
+    image: redis/redis-stack:latest
+    container_name: aiddata_redis
+    ports:
+      - "6379:6379"
+      - "8001:8001" # Dashboard RedisInsight pour visualiser tes vecteurs
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - aiddata_network
+
+  # 3. Neo4j (Graphe de Connaissances)
+  neo4j:
+    image: neo4j:5.16.0
+    container_name: aiddata_neo4j
+
+    restart: unless-stopped
+
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+
+    environment:
+      - NEO4J_AUTH=${NEO4J_USER}/${NEO4J_PASSWORD}
+      - NEO4J_PLUGINS=["apoc"]
+
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u ${NEO4J_USER} -p ${NEO4J_PASSWORD} 'RETURN 1'"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+    volumes:
+      - neo4j_data:/data
+
+    networks:
+      - aiddata_network
+
+  ui:
+    image: python:3.10-slim
+    container_name: aiddata_ui
+    volumes:
+      - .:/app  # On monte tout le projet pour que Streamlit voit le dossier frontend
+    working_dir: /app
+    # Correction de la commande pour pointer vers le bon dossier et le bon fichier
+    command: sh -c "pip install streamlit requests && streamlit run frontend/app.py --server.port=8501 --server.address=0.0.0.0"
+    ports:
+      - "8501:8501"
+    networks:
+      - aiddata_network
+    depends_on:
+      api:
+        condition: service_healthy # Optionnel mais recommandé : attend que l'API soit prête
+
+networks:
+  aiddata_network:
+    driver: bridge
+
+volumes:
+  neo4j_data:

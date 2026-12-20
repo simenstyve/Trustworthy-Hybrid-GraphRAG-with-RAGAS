@@ -1,0 +1,2620 @@
+[
+  {
+    "sample_id": "S001",
+    "bucket": "HYBRID",
+    "query_type": "temporal_analysis",
+    "retrieval_mode": "hybrid_evidence",
+    "answer_style": "grounded_summary",
+    "question": "Extract evaluation years associated with procurement delays or implementation failures explicitly mentioned in project evidence.",
+    "expected_output": {
+      "canonical_answer": [
+        "KH-Flood Emergency Rehabilitation Proj in Cambodia is a WB-funded Education, Level Unspecified project with rating 5.0 and evaluation year 2007; the evidence states: \"Nonetheless, potential risks include the occurrence of flooding during project implementation, therefore damaging project investments, and, weak implementation capacity, and delays due to slow procurement processes.\""
+      ],
+      "answer_format": "concrete_gold_facts_with_metadata_and_exact_evidence_snippets"
+    },
+    "retrieval_expectations": {
+      "must_use_graph_filters": true,
+      "must_use_vector_search": true,
+      "must_use_temporal_metadata": true,
+      "must_use_keyword_chunk_search": true,
+      "required_keywords": [
+        "eval_year",
+        "procurement",
+        "implementation",
+        "delay"
+      ]
+    },
+    "grounding_rules": {
+      "require_exact_evidence": true,
+      "forbid_external_knowledge": true,
+      "forbid_year_inference": true,
+      "forbid_generalization": true
+    },
+    "expected_entities": {
+      "metadata_fields": [
+        "eval_year"
+      ]
+    },
+    "expected_evidence_patterns": [
+      "evaluation year",
+      "procurement",
+      "implementation",
+      "delay"
+    ],
+    "original_query_type": "temporal_analysis",
+    "reference_contexts": [
+      "ProjectID=16036 | Project=KH-Flood Emergency Rehabilitation Proj | Country=Cambodia | Donor=WB | Sector=Education, Level Unspecified | Rating=5.0 | EvaluationYear=2007\nEvidence: ...tion works include the rehabilitation of roads, flood control, and irrigation systems, in addition to schools rehabilitation. Moreover, the project will assist the Government in formulating a long-term strategy, aimed at reducing the country's vulnerability to flooding. Nonetheless, potential risks include the occurrence of flooding during project implementation, therefore damaging project investments, and, weak implementation capacity, and delays due to slow procurement processes. However, implementation risks will be minimized by using existing agencies, while damage from recurring floods would be minimized by assisting the Government in developing a long-term strategy to reduce vulnerability..."
+    ],
+    "matched_dataset_rows": [
+      {
+        "project_id": "16036",
+        "project_title": "KH-Flood Emergency Rehabilitation Proj",
+        "country": "Cambodia",
+        "donor": "WB",
+        "sector": "Education, Level Unspecified",
+        "rating": 5.0,
+        "eval_year": 2007,
+        "match_score": 18
+      }
+    ],
+    "refinement_notes": {
+      "support_status": "exact",
+      "normalized_query_type_from": null,
+      "matching_rule": {
+        "norm_qt": "temporal_analysis",
+        "groups": [
+          [
+            "procurement",
+            "implementation"
+          ],
+          [
+            "delay",
+            "delays",
+            "failure",
+            "failures",
+            "bottleneck",
+            "bottlenecks"
+          ]
+        ],
+        "n": 1
+      }
+    }
+  },
+  {
+    "sample_id": "S002",
+    "bucket": "HYBRID",
+    "query_type": "risk_synthesis",
+    "retrieval_mode": "hybrid_evidence",
+    "answer_style": "grounded_summary",
+    "question": "Summarize ADB-funded projects explicitly related to technical assistance, capacity building, or implementation support.",
+    "expected_output": {
+      "canonical_answer": [
+        "Sustainable Capacity Building for Decentralization Project in India is an AsianDB-funded Government & Civil Society-general project with rating 4.5 and evaluation year 2012; the evidence explicitly identifies the project as Sustainable Capacity Building for Decentralization Project.",
+        "TECHNICAL EDUCATION & SKILLS DEVELOPMENT PROJECT (TESDP) in Philippines is an AsianDB-funded Secondary Education project with rating 4.5 and evaluation year 2012; the evidence explicitly identifies the project as TECHNICAL EDUCATION & SKILLS DEVELOPMENT PROJECT (TESDP).",
+        "Ho Chi Minh City-Long Thanh Dau Giay Expressway Technical Assistance Project in Vietnam is an AsianDB-funded Transport & Storage project with rating 4.5 and evaluation year 2012; the evidence explicitly identifies it as a Technical Assistance Project.",
+        "Capacity Building to Combat Land Degradation Project in China is an AsianDB-funded Agriculture project with rating 4.5 and evaluation year 2011; the evidence explicitly identifies it as a Capacity Building project.",
+        "Capacity Building for Corporate Governance and Insolvency Procedures in Kyrgyz Republic is an AsianDB-funded Business & Other Services project with rating 4.5 and evaluation year 2009; the evidence explicitly identifies it as a Capacity Building project.",
+        "Support the Implementation of the Poverty Reduction Program II in Vietnam is an AsianDB-funded Other Multisector project with rating 4.5 and evaluation year 2009; the evidence explicitly identifies it as supporting implementation of the Poverty Reduction Program."
+      ],
+      "answer_format": "concrete_gold_facts_with_metadata_and_exact_evidence_snippets"
+    },
+    "retrieval_expectations": {
+      "must_use_graph_filters": true,
+      "must_use_vector_search": true,
+      "must_retrieve_evidence_nodes": true,
+      "required_filters": {
+        "donor": [
+          "ADB"
+        ]
+      }
+    },
+    "expected_risk_types": [
+      "implementation capacity"
+    ],
+    "expected_severity_levels": [],
+    "required_risk_concepts": [
+      "capacity building",
+      "technical assistance",
+      "implementation support"
+    ],
+    "grounding_rules": {
+      "require_exact_evidence": true,
+      "require_grounded_entities": true,
+      "forbid_external_knowledge": true
+    },
+    "expected_entities": {
+      "donors": [
+        "ADB"
+      ]
+    },
+    "forbidden_entities": {
+      "donors": [
+        "UNDP",
+        "IMF"
+      ]
+    },
+    "original_query_type": "risk_synthesis",
+    "reference_contexts": [
+      "ProjectID=1241 | Project=Sustainable Capacity Building for Decentralization Project | Country=India | Donor=AsianDB | Sector=Government & Civil Society-general | Rating=4.5 | EvaluationYear=2012\nEvidence: Sustainable Capacity Building for Decentralization Project Description du projet : Sustainable Capacity Building for Decentralization Project Government & Civil Society-general Titre: Sustainable Capacity Building for Decentralization Project. Description: Description du projet : Sustainable Capacity Building for Decentralization Project. Résumé:",
+      "ProjectID=1953 | Project=TECHNICAL EDUCATION & SKILLS DEVELOPMENT PROJECT (TESDP) | Country=Philippines | Donor=AsianDB | Sector=Secondary Education | Rating=4.5 | EvaluationYear=2012\nEvidence: TECHNICAL EDUCATION & SKILLS DEVELOPMENT PROJECT (TESDP) Description du projet : TECHNICAL EDUCATION & SKILLS DEVELOPMENT PROJECT (TESDP) Secondary Education Titre: TECHNICAL EDUCATION & SKILLS DEVELOPMENT PROJECT (TESDP). Description: Description du projet : TECHNICAL EDUCATION & SKILLS DEVELOPMENT PROJECT (TESDP). Résumé:",
+      "ProjectID=2248 | Project=Ho Chi Minh City-Long Thanh Dau Giay Expressway Technical Assistance Project | Country=Vietnam | Donor=AsianDB | Sector=Transport & Storage | Rating=4.5 | EvaluationYear=2012\nEvidence: Ho Chi Minh City-Long Thanh Dau Giay Expressway Technical Assistance Project Description du projet : Ho Chi Minh City-Long Thanh Dau Giay Expressway Technical Assistance Project Transport & Storage Titre: Ho Chi Minh City-Long Thanh Dau Giay Expressway Technical Assistance Project. Description: Description du projet : Ho Chi Minh City-Long Thanh Dau Giay Expressway Technical Assistance Project....",
+      "ProjectID=945 | Project=Capacity Building to Combat Land Degradation Project | Country=China | Donor=AsianDB | Sector=Agriculture | Rating=4.5 | EvaluationYear=2011\nEvidence: Capacity Building to Combat Land Degradation Project Description du projet : Capacity Building to Combat Land Degradation Project Agriculture Titre: Capacity Building to Combat Land Degradation Project. Description: Description du projet : Capacity Building to Combat Land Degradation Project. Résumé:",
+      "ProjectID=1264 | Project=Capacity Building for Corporate Governance and Insolvency Procedures | Country=Kyrgyz Republic | Donor=AsianDB | Sector=Business & Other Services | Rating=4.5 | EvaluationYear=2009\nEvidence: Capacity Building for Corporate Governance and Insolvency Procedures Description du projet : Capacity Building for Corporate Governance and Insolvency Procedures Business & Other Services Titre: Capacity Building for Corporate Governance and Insolvency Procedures. Description: Description du projet : Capacity Building for Corporate Governance and I...",
+      "ProjectID=2244 | Project=Support the Implementation of the Poverty Reduction Program II | Country=Vietnam | Donor=AsianDB | Sector=Other Multisector | Rating=4.5 | EvaluationYear=2009\nEvidence: Support the Implementation of the Poverty Reduction Program II Description du projet : Support the Implementation of the Poverty Reduction Program II Other Multisector Titre: Support the Implementation of the Poverty Reduction Program II. Description: Description du projet : Support the Implementation of the Poverty Reduction Program II. Résumé:"
+    ],
+    "matched_dataset_rows": [
+      {
+        "project_id": "1241",
+        "project_title": "Sustainable Capacity Building for Decentralization Project",
+        "country": "India",
+        "donor": "AsianDB",
+        "sector": "Government & Civil Society-general",
+        "rating": 4.5,
+        "eval_year": 2012,
+        "match_score": 4
+      },
+      {
+        "project_id": "1953",
+        "project_title": "TECHNICAL EDUCATION & SKILLS DEVELOPMENT PROJECT (TESDP)",
+        "country": "Philippines",
+        "donor": "AsianDB",
+        "sector": "Secondary Education",
+        "rating": 4.5,
+        "eval_year": 2012,
+        "match_score": 4
+      },
+      {
+        "project_id": "2248",
+        "project_title": "Ho Chi Minh City-Long Thanh Dau Giay Expressway Technical Assistance Project",
+        "country": "Vietnam",
+        "donor": "AsianDB",
+        "sector": "Transport & Storage",
+        "rating": 4.5,
+        "eval_year": 2012,
+        "match_score": 4
+      },
+      {
+        "project_id": "945",
+        "project_title": "Capacity Building to Combat Land Degradation Project",
+        "country": "China",
+        "donor": "AsianDB",
+        "sector": "Agriculture",
+        "rating": 4.5,
+        "eval_year": 2011,
+        "match_score": 4
+      },
+      {
+        "project_id": "1264",
+        "project_title": "Capacity Building for Corporate Governance and Insolvency Procedures",
+        "country": "Kyrgyz Republic",
+        "donor": "AsianDB",
+        "sector": "Business & Other Services",
+        "rating": 4.5,
+        "eval_year": 2009,
+        "match_score": 4
+      },
+      {
+        "project_id": "2244",
+        "project_title": "Support the Implementation of the Poverty Reduction Program II",
+        "country": "Vietnam",
+        "donor": "AsianDB",
+        "sector": "Other Multisector",
+        "rating": 4.5,
+        "eval_year": 2009,
+        "match_score": 4
+      }
+    ],
+    "refinement_notes": {
+      "support_status": "exact",
+      "normalized_query_type_from": null,
+      "matching_rule": {
+        "norm_qt": "risk_synthesis",
+        "filters": {
+          "donor": [
+            "AsianDB"
+          ]
+        },
+        "groups": [
+          [
+            "technical assistance",
+            "technical",
+            "capacity building",
+            "capacity",
+            "implementation"
+          ],
+          [
+            "support",
+            "building",
+            "assistance",
+            "implementation"
+          ]
+        ],
+        "n": 6
+      }
+    }
+  },
+  {
+    "sample_id": "S004",
+    "bucket": "HYBRID",
+    "query_type": "temporal_analysis",
+    "retrieval_mode": "hybrid_evidence",
+    "answer_style": "grounded_summary",
+    "question": "Extract implementation risk descriptions together with evaluation years explicitly mentioned in retrieved evidence.",
+    "expected_output": {
+      "canonical_answer": [
+        "Uruguay Social Program Support Loan DPL in Uruguay is a WB-funded Other Social Infrastructure & Services project with rating 4.0 and evaluation year 2007; the evidence states: \"...uld have resulted without the supported measures, and, improved equity and efficiency of social sector expenditures. Given the single-tranche status of the project, the associated risks are considered low to moderate. Risks of non-compliance with expected actions are considered minimal; however, there are important sustainability risks, as some of the SPDPL-...\"",
+        "EDUCATION in Togo is a WB-funded Basic Education project with rating 4.0 and evaluation year 1996; the evidence states: \"...al Training (INFA) to train middle-and high-level agricultural staff and agriculture teachers for primary and secondary schools; and the strengthening of the Unit in charge of the implementation of the proposed project and the Government's project preparation capacity. There is a risk that the various institutions in charge of implementing the project lack t...\"",
+        "ET-Dec Serv Del CB (FY03) in Ethiopia (excludes Eritrea) is a WB-funded Government & Civil Society-general project with rating 4.0 and evaluation year 2009; the evidence states: \"ET-Dec Serv Del CB (FY03) The Capacity Building for Decentralized Service Delivery Project seeks to enhance decentralized service delivery performance by initiating long-term public sector capacity building at...\"",
+        "MZ-PRSC 3 DPL (07) - 1st in new series in Mozambique is a WB-funded Government & Civil Society-general project with rating 3.0 and evaluation year 2016; the evidence states: \"...ments and service delivery at the provincial and district level, and by supporting public sector reform; and (c) economic development by improving the investment climate, removing constraints to growth, such as infrastructure, and promoting agricultural growth. The operation will help the Government maintain macroeconomic stability while it continues to purs...\"",
+        "Sindh Structural Adjustment Credit in Pakistan is a WB-funded Basic Education project with rating 3.0 and evaluation year 2005; the evidence states: \"...consistent with the macroeconomic program, and the Interim Poverty Reduction Strategy of the Government of Pakistan. Despite project benefits, this operation faces three types of risks: continuity risks, implementation capacity risks, and risks from external shocks. The Government has attempted to mitigate risks, through building consensus around the reform...\"",
+        "UY PRIDPL II / DDO in Uruguay is a WB-funded Government & Civil Society-general project with rating 5.0 and evaluation year 2011; the evidence states: \"UY PRIDPL II / DDO The Second Programmatic Reform Implementation Development Policy Loan Program (PRIDPL II) operation is consistent with the three main objective of the Country Assistance Strategy (CAS), namely: (i) reduce vulner...\""
+      ],
+      "answer_format": "concrete_gold_facts_with_metadata_and_exact_evidence_snippets"
+    },
+    "retrieval_expectations": {
+      "must_use_graph_filters": true,
+      "must_use_vector_search": true,
+      "must_use_temporal_metadata": true,
+      "must_retrieve_evidence_nodes": true
+    },
+    "expected_risk_types": [
+      "implementation capacity"
+    ],
+    "expected_severity_levels": [
+      "medium",
+      "high"
+    ],
+    "required_risk_concepts": [
+      "implementation capacity"
+    ],
+    "grounding_rules": {
+      "require_exact_evidence": true,
+      "forbid_external_knowledge": true,
+      "forbid_year_inference": true,
+      "forbid_generalization": true
+    },
+    "expected_entities": {
+      "metadata_fields": [
+        "eval_year"
+      ]
+    },
+    "original_query_type": "temporal_risk_analysis",
+    "reference_contexts": [
+      "ProjectID=20528 | Project=Uruguay Social Program Support Loan DPL | Country=Uruguay | Donor=WB | Sector=Other Social Infrastructure & Services | Rating=4.0 | EvaluationYear=2007\nEvidence: ...d programs. The policy measures supported under the SPDPL seek to achieve steeper reduction in poverty levels in the aftermath of the crisis, over and above that which would have resulted without the supported measures, and, improved equity and efficiency of social sector expenditures. Given the single-tranche status of the project, the associated risks are considered low to moderate. Risks of non-compliance with expected actions are considered minimal; however, there are important sustainability risks, as some of the SPDPL-supported actions represent the starting point of reforms that will require continuation over time to be effective. These sustainability risks can be classified as politi...",
+      "ProjectID=19586 | Project=EDUCATION | Country=Togo | Donor=WB | Sector=Basic Education | Rating=4.0 | EvaluationYear=1996\nEvidence: ...r Training (DIFOP) in the Ministry of Education, in charge of preparing the primary and secondary schools curricula; the expansion of the National Institute of Agricultural Training (INFA) to train middle-and high-level agricultural staff and agriculture teachers for primary and secondary schools; and the strengthening of the Unit in charge of the implementation of the proposed project and the Government's project preparation capacity. There is a risk that the various institutions in charge of implementing the project lack the necessary capacity to manage a project of this magnitude. However, this risk will be minimized by the technical assistance provided under the project. Also the advance...",
+      "ProjectID=13942 | Project=ET-Dec Serv Del CB (FY03) | Country=Ethiopia (excludes Eritrea) | Donor=WB | Sector=Government & Civil Society-general | Rating=4.0 | EvaluationYear=2009\nEvidence: ET-Dec Serv Del CB (FY03) The Capacity Building for Decentralized Service Delivery Project seeks to enhance decentralized service delivery performance by initiating long-term public sector capacity building at the federal, regional, and local levels. This project consists of three components. 1) This component will complete the Civil Service Reform Program (CSRP) activities and...",
+      "ProjectID=17364 | Project=MZ-PRSC 3 DPL (07) - 1st in new series | Country=Mozambique | Donor=WB | Sector=Government & Civil Society-general | Rating=3.0 | EvaluationYear=2016\nEvidence: ...tion and deepening of the institutional reforms in the area of macroeconomic management; (b) reforms in governance by supporting decentralization to enhance public investments and service delivery at the provincial and district level, and by supporting public sector reform; and (c) economic development by improving the investment climate, removing constraints to growth, such as infrastructure, and promoting agricultural growth. The operation will help the Government maintain macroeconomic stability while it continues to pursue a reform agenda that cannot be fully financed from domestic sources. The reforms would enable Mozambique to make further progress in reducing absolute poverty, improvi...",
+      "ProjectID=18239 | Project=Sindh Structural Adjustment Credit | Country=Pakistan | Donor=WB | Sector=Basic Education | Rating=3.0 | EvaluationYear=2005\nEvidence: ...ation, and reforms in health, education, safe water supply, and urban services; and, 3) regulatory reforms, privatization, and infrastructure improvements. The project is consistent with the macroeconomic program, and the Interim Poverty Reduction Strategy of the Government of Pakistan. Despite project benefits, this operation faces three types of risks: continuity risks, implementation capacity risks, and risks from external shocks. The Government has attempted to mitigate risks, through building consensus around the reform program, and, partnerships and reforms have been institutionalized in a number of bodies, both at the provincial, and local levels. The Sindh Province Structural Adjustm...",
+      "ProjectID=20535 | Project=UY PRIDPL II / DDO | Country=Uruguay | Donor=WB | Sector=Government & Civil Society-general | Rating=5.0 | EvaluationYear=2011\nEvidence: UY PRIDPL II / DDO The Second Programmatic Reform Implementation Development Policy Loan Program (PRIDPL II) operation is consistent with the three main objective of the Country Assistance Strategy (CAS), namely: (i) reduce vulnerability of Uruguay's economy; (ii) sustain economic growth; and (iii) improve living standards. As the centerpiece of the CAS lending program, the PRIDPL program targets..."
+    ],
+    "matched_dataset_rows": [
+      {
+        "project_id": "20528",
+        "project_title": "Uruguay Social Program Support Loan DPL",
+        "country": "Uruguay",
+        "donor": "WB",
+        "sector": "Other Social Infrastructure & Services",
+        "rating": 4.0,
+        "eval_year": 2007,
+        "match_score": 39
+      },
+      {
+        "project_id": "19586",
+        "project_title": "EDUCATION",
+        "country": "Togo",
+        "donor": "WB",
+        "sector": "Basic Education",
+        "rating": 4.0,
+        "eval_year": 1996,
+        "match_score": 39
+      },
+      {
+        "project_id": "13942",
+        "project_title": "ET-Dec Serv Del CB (FY03)",
+        "country": "Ethiopia (excludes Eritrea)",
+        "donor": "WB",
+        "sector": "Government & Civil Society-general",
+        "rating": 4.0,
+        "eval_year": 2009,
+        "match_score": 36
+      },
+      {
+        "project_id": "17364",
+        "project_title": "MZ-PRSC 3 DPL (07) - 1st in new series",
+        "country": "Mozambique",
+        "donor": "WB",
+        "sector": "Government & Civil Society-general",
+        "rating": 3.0,
+        "eval_year": 2016,
+        "match_score": 36
+      },
+      {
+        "project_id": "18239",
+        "project_title": "Sindh Structural Adjustment Credit",
+        "country": "Pakistan",
+        "donor": "WB",
+        "sector": "Basic Education",
+        "rating": 3.0,
+        "eval_year": 2005,
+        "match_score": 36
+      },
+      {
+        "project_id": "20535",
+        "project_title": "UY PRIDPL II / DDO",
+        "country": "Uruguay",
+        "donor": "WB",
+        "sector": "Government & Civil Society-general",
+        "rating": 5.0,
+        "eval_year": 2011,
+        "match_score": 33
+      }
+    ],
+    "refinement_notes": {
+      "support_status": "exact",
+      "normalized_query_type_from": "temporal_risk_analysis",
+      "matching_rule": {
+        "norm_qt": "temporal_analysis",
+        "groups": [
+          [
+            "implementation",
+            "capacity"
+          ],
+          [
+            "risk",
+            "risks",
+            "constraint",
+            "constraints",
+            "barrier",
+            "barriers",
+            "delay",
+            "delays",
+            "failure",
+            "failures",
+            "difficulty",
+            "difficulties"
+          ]
+        ],
+        "n": 6
+      }
+    }
+  },
+  {
+    "sample_id": "S007",
+    "bucket": "HYBRID",
+    "query_type": "summary",
+    "answer_style": "grounded_summary",
+    "question": "Summarize lessons learned related to implementation barriers explicitly mentioned in Transport & Storage projects.",
+    "expected_output": {
+      "canonical_answer": [
+        "Development and Implementation of Mechanisms to disseminate Lessons Learned and Best Practices in Integrated Transboundary Water Resources Management in Latin America and the Caribbean in Brazil is a GEF-funded Transport & Storage project with rating 5.0 and evaluation year 2010; the evidence states: \"Development and Implementation of Mechanisms to disseminate Lessons Learned and Best Practices in Integrated Transboundary Water Resources Management in Latin America and the Caribbean Description...\"",
+        "RAILWAYS V in China is a WB-funded Transport & Storage project with rating 5.0 and evaluation year 1999; the evidence states: \"...nd rehabilitation of track, and to meet the shortage of critically-needed items of material, components, and equipment for rehabilitation of locomotives and rolling stock; (b) two capacity expansion components, to complete double-tracking of the 944 Km Zhegan line, and to expand capacity at the Xuzhou marshalling yards; and (c) an action plan for the impleme...\"",
+        "ROAD MAINT in Albania is a WB-funded Transport & Storage project with rating 5.0 and evaluation year 2008; the evidence states: \"...Training and technical assistance (TA) will be provided for the restructuring, management organization and systems of the main national and rural roads, which includes design and recommendations on road user charges, disbursement mechanisms, and financing. 2) Traffic safety remedial works will include horizontal, and vertical signalization, improvements of...\"",
+        "RIO DE JANEIRO METROPOLITAN TRANSPORT in Brazil is a WB-funded Transport & Storage project with rating 4.0 and evaluation year 2002; the evidence states: \"...points within stations to integrate the Brazilian Urban Train Company (CBTU) - State of Rio de Janeiro (RJ) with other modes. The ID component will consist of the development and implementation of policies and action programs to: (a) introduce and establish organizational, financial, and institutional reforms in the urban transport sector in Brazil, includi...\"",
+        "CN-2nd National Railways (Zhe-Gan Line) in China is a WB-funded Transport & Storage project with rating 5.0 and evaluation year 2008; the evidence states: \"...e slower passenger and freight trains will be operated with electric locomotives. Component 2) Ministry of Railways (MOR) also wishes to acquire additional highly mechanized, high-capacity equipment for replacing worn rail and switches, renewing ballast, and other maintenance tasks on heavy-traffic lines. Component 3) MOR will hire consultants to analyze, an...\"",
+        "HIGHWAYS in Colombia is a WB-funded Transport & Storage project with rating 5.0 and evaluation year 1978; the evidence states: \"...are expected to become available this summer. In addition, the project would include Phase II of the Management Study, prepared by consultants under Credit 5C0, which involves the implementation of the consultants' recommendations for the reorganization of the Ministry of Public Works. The Project would also provide for miscellaneous laboratory and workshop...\""
+      ],
+      "answer_format": "concrete_gold_facts_with_metadata_and_exact_evidence_snippets"
+    },
+    "retrieval_expectations": {
+      "must_use_graph_filters": true,
+      "must_use_vector_search": true,
+      "must_use_keyword_chunk_search": true,
+      "required_filters": {
+        "sector": "Transport & Storage"
+      },
+      "required_keywords": [
+        "lesson",
+        "implementation",
+        "barrier",
+        "delay"
+      ]
+    },
+    "grounding_rules": {
+      "require_exact_evidence": true,
+      "require_grounded_entities": true,
+      "forbid_external_knowledge": true
+    },
+    "expected_entities": {
+      "sectors": [
+        "Transport & Storage"
+      ]
+    },
+    "expected_evidence_patterns": [
+      "lesson",
+      "implementation",
+      "barrier",
+      "delay"
+    ],
+    "forbidden_entities": {
+      "sectors": [
+        "Health",
+        "Education"
+      ]
+    },
+    "original_query_type": "summary",
+    "reference_contexts": [
+      "ProjectID=5211 | Project=Development and Implementation of Mechanisms to disseminate Lessons Learned and Best Practices in Integrated Transboundary Water Resources Management in Latin America and the Caribbean | Country=Brazil | Donor=GEF | Sector=Transport & Storage | Rating=5.0 | EvaluationYear=2010\nEvidence: Development and Implementation of Mechanisms to disseminate Lessons Learned and Best Practices in Integrated Transboundary Water Resources Management in Latin America and the Caribbean Description du projet : Development and Implementation of Mechanisms to disseminate Lessons Learned and Best Practices in Integrated Transboundary Water Resources Management in Lati...",
+      "ProjectID=12675 | Project=RAILWAYS V | Country=China | Donor=WB | Sector=Transport & Storage | Rating=5.0 | EvaluationYear=1999\nEvidence: ...consist of: (a) two systemwide components, to assist the Ministry of Railways on a pilot basis to introduce recent technology and advanced materials in the maintenance and rehabilitation of track, and to meet the shortage of critically-needed items of material, components, and equipment for rehabilitation of locomotives and rolling stock; (b) two capacity expansion components, to complete double-tracking of the 944 Km Zhegan line, and to expand capacity at the Xuzhou marshalling yards; and (c) an action plan for the implementation of the Railway Traffic Costing System leading to formulation of recommendations for tariff restructuring. In addition, the project will rely heavily on five studi...",
+      "ProjectID=11100 | Project=ROAD MAINT | Country=Albania | Donor=WB | Sector=Transport & Storage | Rating=5.0 | EvaluationYear=2008\nEvidence: ...eering analysis, and assessment of socioeconomic conditions. Under this component, equipment for road surveys, vehicles, office equipment, and computers will be supplied. Training and technical assistance (TA) will be provided for the restructuring, management organization and systems of the main national and rural roads, which includes design and recommendations on road user charges, disbursement mechanisms, and financing. 2) Traffic safety remedial works will include horizontal, and vertical signalization, improvements of road pavement and shoulders, and installation of roadside barriers, and bridge parapets. Hardware and software will provide database and analysis systems to the Traffic P...",
+      "ProjectID=12235 | Project=RIO DE JANEIRO METROPOLITAN TRANSPORT | Country=Brazil | Donor=WB | Sector=Transport & Storage | Rating=4.0 | EvaluationYear=2002\nEvidence: ...des civil works and goods to implement the rehabilitation of stations, track, rolling stock, telecommunications, fencing of the right of way, and construction of transfer points within stations to integrate the Brazilian Urban Train Company (CBTU) - State of Rio de Janeiro (RJ) with other modes. The ID component will consist of the development and implementation of policies and action programs to: (a) introduce and establish organizational, financial, and institutional reforms in the urban transport sector in Brazil, including the implementation of a plan of action for the transfer of remaining viable CBTU systems to their respective states; (b) operationalize multi-modal and tariff integrat...",
+      "ProjectID=12847 | Project=CN-2nd National Railways (Zhe-Gan Line) | Country=China | Donor=WB | Sector=Transport & Storage | Rating=5.0 | EvaluationYear=2008\nEvidence: ...the track length. The line will also be electrified throughout. Once it is upgraded, the 200 km/h express trains will be operated by electric multiple units (EMUS), while slower passenger and freight trains will be operated with electric locomotives. Component 2) Ministry of Railways (MOR) also wishes to acquire additional highly mechanized, high-capacity equipment for replacing worn rail and switches, renewing ballast, and other maintenance tasks on heavy-traffic lines. Component 3) MOR will hire consultants to analyze, and make recommendations on various issues for improving business processes. MOR has proposed the following topics: traffic forecasting methods; policy framework for resett...",
+      "ProjectID=13169 | Project=HIGHWAYS | Country=Colombia | Donor=WB | Sector=Transport & Storage | Rating=5.0 | EvaluationYear=1978\nEvidence: ...pre-investment studies and detailed engineering for other priority roads selected on the basis of the Harvard Transportation Investment Survey, the conclusions of which are expected to become available this summer. In addition, the project would include Phase II of the Management Study, prepared by consultants under Credit 5C0, which involves the implementation of the consultants' recommendations for the reorganization of the Ministry of Public Works. The Project would also provide for miscellaneous laboratory and workshop equipment needed in carrying out the reorganization. The executing agency would be the Ministry of Public Works assisted by consultants. The project provides for the cons..."
+    ],
+    "matched_dataset_rows": [
+      {
+        "project_id": "5211",
+        "project_title": "Development and Implementation of Mechanisms to disseminate Lessons Learned and Best Practices in Integrated Transboundary Water Resources Management in Latin America and the Caribbean",
+        "country": "Brazil",
+        "donor": "GEF",
+        "sector": "Transport & Storage",
+        "rating": 5.0,
+        "eval_year": 2010,
+        "match_score": 12
+      },
+      {
+        "project_id": "12675",
+        "project_title": "RAILWAYS V",
+        "country": "China",
+        "donor": "WB",
+        "sector": "Transport & Storage",
+        "rating": 5.0,
+        "eval_year": 1999,
+        "match_score": 12
+      },
+      {
+        "project_id": "11100",
+        "project_title": "ROAD MAINT",
+        "country": "Albania",
+        "donor": "WB",
+        "sector": "Transport & Storage",
+        "rating": 5.0,
+        "eval_year": 2008,
+        "match_score": 9
+      },
+      {
+        "project_id": "12235",
+        "project_title": "RIO DE JANEIRO METROPOLITAN TRANSPORT",
+        "country": "Brazil",
+        "donor": "WB",
+        "sector": "Transport & Storage",
+        "rating": 4.0,
+        "eval_year": 2002,
+        "match_score": 9
+      },
+      {
+        "project_id": "12847",
+        "project_title": "CN-2nd National Railways (Zhe-Gan Line)",
+        "country": "China",
+        "donor": "WB",
+        "sector": "Transport & Storage",
+        "rating": 5.0,
+        "eval_year": 2008,
+        "match_score": 6
+      },
+      {
+        "project_id": "13169",
+        "project_title": "HIGHWAYS",
+        "country": "Colombia",
+        "donor": "WB",
+        "sector": "Transport & Storage",
+        "rating": 5.0,
+        "eval_year": 1978,
+        "match_score": 6
+      }
+    ],
+    "refinement_notes": {
+      "support_status": "exact",
+      "normalized_query_type_from": null,
+      "matching_rule": {
+        "norm_qt": "summary",
+        "filters": {
+          "sector": "Transport & Storage"
+        },
+        "groups": [
+          [
+            "lesson",
+            "lessons",
+            "recommendation",
+            "recommended"
+          ],
+          [
+            "implementation",
+            "barrier",
+            "barriers",
+            "delay",
+            "delays",
+            "capacity"
+          ]
+        ],
+        "n": 6
+      }
+    }
+  },
+  {
+    "sample_id": "S009",
+    "bucket": "HYBRID",
+    "query_type": "risk_synthesis",
+    "answer_style": "grounded_summary",
+    "question": "Summarize technical and operational constraints explicitly mentioned in projects located in Kenya.",
+    "expected_output": {
+      "canonical_answer": [
+        "RURAL WATER SUPPLY I in Kenya is a WB-funded Water Supply & Sanitation project with rating 2.0 and evaluation year 1992; the evidence states: \"...chemes. The project would consist of: (i) construction of 33 rural water supply schemes; (ii) strengthening of MWD's operation and maintenance and direct labor sections; and (iii) technical assistance for implementation of the recommendations of the management study aimed at strengthening MWD. The schemes would supply between 100 and 10,000 households each,...\"",
+        "EDUCATION V in Kenya is a WB-funded Education, Level Unspecified project with rating 5.0 and evaluation year 1992; the evidence states: \"...UCATION V The proposed project would, over a five year period, assist Kenya in the training of primary and secondary schools' management staff, and of the middle- and higher-level technical manpower required, particularly in the public sector, to carry out specific programs and projects, mainly in agriculture and water resources development. It would also as...\"",
+        "KE Emergency energy credit in Kenya is a WB-funded Energy project with rating 5.0 and evaluation year 2002; the evidence states: \"...isis lasts. The project will also finance working capital requirements, for fuel purchases arising from the drought-induced changes in the power generation mix, between hydro, and technical sources, and from reduced revenues caused by local shedding. The project will be beneficial in preventing severe economic contraction, and in providing fast-track reforms...\"",
+        "Kenya Economic & Public Sector Reform in Kenya is a WB-funded Agriculture project with rating 2.0 and evaluation year 2005; the evidence states: \"...rk, particularly in areas that would help to ensure that public sector spending is untainted by corruption.<br>* The introduction of a budget consistent with the resource envelope constraints implied by a realistic MTEF.<br>* Related to the MTEF, a shift in the composition of public expenditure towards the priority poverty-reducing programs identified in the...\"",
+        "MICRO & SMALL ENTERP in Kenya is a WB-funded Secondary Education project with rating 3.0 and evaluation year 2005; the evidence states: \"...he long term aims of the Micro and Small Enterprise Training and Technology Project are to enhance entrepreneurial development in the private sector and, more specifically, reduce constraints to employment promotion and income enhancement in the micro- and small enterprise (informal) sector in Kenya. The project will accomplish this objective through a set o...\""
+      ],
+      "answer_format": "concrete_gold_facts_with_metadata_and_exact_evidence_snippets"
+    },
+    "retrieval_expectations": {
+      "must_use_graph_filters": true,
+      "must_use_vector_search": true,
+      "must_use_keyword_chunk_search": true,
+      "required_filters": {
+        "country": "Kenya"
+      },
+      "required_keywords": [
+        "technical",
+        "operational",
+        "constraint",
+        "implementation"
+      ]
+    },
+    "grounding_rules": {
+      "require_exact_evidence": true,
+      "require_grounded_entities": true,
+      "forbid_country_inference": true,
+      "forbid_external_knowledge": true
+    },
+    "expected_entities": {
+      "countries": [
+        "Kenya"
+      ]
+    },
+    "expected_evidence_patterns": [
+      "technical",
+      "operational",
+      "constraint",
+      "implementation"
+    ],
+    "forbidden_entities": {
+      "countries": [
+        "Nigeria",
+        "India"
+      ]
+    },
+    "original_query_type": "risk_synthesis",
+    "reference_contexts": [
+      "ProjectID=15966 | Project=RURAL WATER SUPPLY I | Country=Kenya | Donor=WB | Sector=Water Supply & Sanitation | Rating=2.0 | EvaluationYear=1992\nEvidence: ...uld also strengthen the Ministry of Water Development's (MWD) organization and management capability to plan expansion programs and to operate and maintain water supply schemes. The project would consist of: (i) construction of 33 rural water supply schemes; (ii) strengthening of MWD's operation and maintenance and direct labor sections; and (iii) technical assistance for implementation of the recommendations of the management study aimed at strengthening MWD. The schemes would supply between 100 and 10,000 households each, through a mixture of individual connections, communal water points and kiosks. The project would face risks.ks related to the capacity of MWD to plan, construct, operate...",
+      "ProjectID=15875 | Project=EDUCATION V | Country=Kenya | Donor=WB | Sector=Education, Level Unspecified | Rating=5.0 | EvaluationYear=1992\nEvidence: EDUCATION V The proposed project would, over a five year period, assist Kenya in the training of primary and secondary schools' management staff, and of the middle- and higher-level technical manpower required, particularly in the public sector, to carry out specific programs and projects, mainly in agriculture and water resources development. It would also assist in meeting the training needs of skilled workers in industries, and in the identification of the needs for business education in Kenya and possible development of pr...",
+      "ProjectID=15938 | Project=KE Emergency energy credit | Country=Kenya | Donor=WB | Sector=Energy | Rating=5.0 | EvaluationYear=2002\nEvidence: ...ject will finance the Government's purchases of electricity, and associated fuel from short-term independent power producers, and fuel suppliers while the power supply crisis lasts. The project will also finance working capital requirements, for fuel purchases arising from the drought-induced changes in the power generation mix, between hydro, and technical sources, and from reduced revenues caused by local shedding. The project will be beneficial in preventing severe economic contraction, and in providing fast-track reforms in power transmission, and distribution systems, to create a more competitive, and private sector-led system, as agreed under the Interim Poverty Reduction Strategy Pape...",
+      "ProjectID=15937 | Project=Kenya Economic & Public Sector Reform | Country=Kenya | Donor=WB | Sector=Agriculture | Rating=2.0 | EvaluationYear=2005\nEvidence: ...ation of the IPRSP. <br><br>The reforms are being reinforced by an IMF agreement with the authorities on a PRGF arrangement.<br>* An improvement in the governance framework, particularly in areas that would help to ensure that public sector spending is untainted by corruption.<br>* The introduction of a budget consistent with the resource envelope constraints implied by a realistic MTEF.<br>* Related to the MTEF, a shift in the composition of public expenditure towards the priority poverty-reducing programs identified in the IPRSP.<br>* Implementation of a right-sizing of Government, consistent with are focusing of the public sector on its core functions and the policy priorities of the IPRS...",
+      "ProjectID=15923 | Project=MICRO & SMALL ENTERP | Country=Kenya | Donor=WB | Sector=Secondary Education | Rating=3.0 | EvaluationYear=2005\nEvidence: MICRO & SMALL ENTERP The long term aims of the Micro and Small Enterprise Training and Technology Project are to enhance entrepreneurial development in the private sector and, more specifically, reduce constraints to employment promotion and income enhancement in the micro- and small enterprise (informal) sector in Kenya. The project will accomplish this objective through a set of policies for enabling the entrepreneurial environment and developing a national training strategy to improve the quality, access, and sustainable financing of relevant..."
+    ],
+    "matched_dataset_rows": [
+      {
+        "project_id": "15966",
+        "project_title": "RURAL WATER SUPPLY I",
+        "country": "Kenya",
+        "donor": "WB",
+        "sector": "Water Supply & Sanitation",
+        "rating": 2.0,
+        "eval_year": 1992,
+        "match_score": 18
+      },
+      {
+        "project_id": "15875",
+        "project_title": "EDUCATION V",
+        "country": "Kenya",
+        "donor": "WB",
+        "sector": "Education, Level Unspecified",
+        "rating": 5.0,
+        "eval_year": 1992,
+        "match_score": 15
+      },
+      {
+        "project_id": "15938",
+        "project_title": "KE Emergency energy credit",
+        "country": "Kenya",
+        "donor": "WB",
+        "sector": "Energy",
+        "rating": 5.0,
+        "eval_year": 2002,
+        "match_score": 12
+      },
+      {
+        "project_id": "15937",
+        "project_title": "Kenya Economic & Public Sector Reform",
+        "country": "Kenya",
+        "donor": "WB",
+        "sector": "Agriculture",
+        "rating": 2.0,
+        "eval_year": 2005,
+        "match_score": 12
+      },
+      {
+        "project_id": "15923",
+        "project_title": "MICRO & SMALL ENTERP",
+        "country": "Kenya",
+        "donor": "WB",
+        "sector": "Secondary Education",
+        "rating": 3.0,
+        "eval_year": 2005,
+        "match_score": 9
+      }
+    ],
+    "refinement_notes": {
+      "support_status": "exact",
+      "normalized_query_type_from": null,
+      "matching_rule": {
+        "norm_qt": "risk_synthesis",
+        "filters": {
+          "country": "Kenya"
+        },
+        "groups": [
+          [
+            "technical",
+            "operational",
+            "implementation"
+          ],
+          [
+            "constraint",
+            "constraints",
+            "barrier",
+            "barriers",
+            "difficulty",
+            "difficulties",
+            "problem",
+            "problems",
+            "delay",
+            "delays"
+          ]
+        ],
+        "n": 6
+      }
+    }
+  },
+  {
+    "sample_id": "S012",
+    "bucket": "HYBRID",
+    "query_type": "risk_extraction",
+    "retrieval_mode": "hybrid_evidence",
+    "answer_style": "grounded_bullets",
+    "question": "Extract governance, fiduciary, transparency, and accountability risks, weaknesses, or reform-related issues explicitly mentioned in Banking & Financial Services projects.",
+    "expected_output": {
+      "canonical_answer": [
+        "BO Decentr. PSAC II in Bolivia is a WB-funded Banking & Financial Services project with rating 2.0 and evaluation year 2005; the evidence states: \"The PSAC program supports the Government in its efforts to improve the delivery of public services to the poor and increase the efficiency, transparency and accountability of Bolivia's decentralized government system.\"",
+        "AVIAN FLU (formerly IBTA 2) in Azerbaijan is a WB-funded Banking & Financial Services project with rating 4.0 and evaluation year 2011; the evidence states: \"The Second Institution Building Technical Assistance Project is intended to provide technical assistance to support the policy measures to be implemented under the Second Structural Adjustment Credit (SAC II), which focus on improving transparency and accountability in public financial management.\"",
+        "ML-SAC 4 (FY05) in Mali is a WB-funded Banking & Financial Services project with rating 5.0 and evaluation year 2006; the evidence states: \"Financial sector reform will be advanced by taking steps towards strengthening of the financial system, and limiting the risk of bank insolvency; (ii) improving efficiency, accountability, and transparency in public expenditure management.\""
+      ],
+      "answer_format": "concrete_gold_facts_with_metadata_and_exact_evidence_snippets"
+    },
+    "retrieval_expectations": {
+      "must_use_graph_filters": true,
+      "must_use_vector_search": true,
+      "must_retrieve_evidence_nodes": true,
+      "required_filters": {
+        "sector": "Banking & Financial Services"
+      }
+    },
+    "expected_risk_types": [
+      "governance weaknesses"
+    ],
+    "expected_severity_levels": [
+      "medium",
+      "high"
+    ],
+    "required_risk_concepts": [
+      "governance weaknesses"
+    ],
+    "grounding_rules": {
+      "require_exact_evidence": true,
+      "require_grounded_entities": true,
+      "forbid_external_knowledge": true
+    },
+    "expected_entities": {
+      "sectors": [
+        "Banking & Financial Services"
+      ]
+    },
+    "forbidden_entities": {
+      "sectors": [
+        "Agriculture",
+        "Transport & Storage"
+      ]
+    },
+    "original_query_type": "risk_extraction",
+    "reference_contexts": [
+      "ProjectID=12035 | Project=BO Decentr. PSAC II | Country=Bolivia | Donor=WB | Sector=Banking & Financial Services | Rating=2.0 | EvaluationYear=2005\nEvidence: The PSAC program supports the Government in its efforts to improve the delivery of public services to the poor and increase the efficiency, transparency and accountability of Bolivia's decentralized government system.",
+      "ProjectID=11351 | Project=AVIAN FLU (formerly IBTA 2) | Country=Azerbaijan | Donor=WB | Sector=Banking & Financial Services | Rating=4.0 | EvaluationYear=2011\nEvidence: The Second Institution Building Technical Assistance Project is intended to provide technical assistance to support the policy measures to be implemented under the Second Structural Adjustment Credit (SAC II), which focus on improving transparency and accountability in public financial management.",
+      "ProjectID=17210 | Project=ML-SAC 4 (FY05) | Country=Mali | Donor=WB | Sector=Banking & Financial Services | Rating=5.0 | EvaluationYear=2006\nEvidence: Financial sector reform will be advanced by taking steps towards strengthening of the financial system, and limiting the risk of bank insolvency; (ii) improving efficiency, accountability, and transparency in public expenditure management."
+    ],
+    "matched_dataset_rows": [
+      {
+        "project_id": "12035",
+        "project_title": "BO Decentr. PSAC II",
+        "country": "Bolivia",
+        "donor": "WB",
+        "sector": "Banking & Financial Services",
+        "rating": 2.0,
+        "eval_year": 2005,
+        "match_score": 15
+      },
+      {
+        "project_id": "11351",
+        "project_title": "AVIAN FLU (formerly IBTA 2)",
+        "country": "Azerbaijan",
+        "donor": "WB",
+        "sector": "Banking & Financial Services",
+        "rating": 4.0,
+        "eval_year": 2011,
+        "match_score": 12
+      },
+      {
+        "project_id": "17210",
+        "project_title": "ML-SAC 4 (FY05)",
+        "country": "Mali",
+        "donor": "WB",
+        "sector": "Banking & Financial Services",
+        "rating": 5.0,
+        "eval_year": 2006,
+        "match_score": 9
+      }
+    ],
+    "refinement_notes": {
+      "support_status": "exact",
+      "normalized_query_type_from": null,
+      "matching_rule": {
+        "norm_qt": "risk_extraction",
+        "filters": {
+          "sector": "Banking & Financial Services"
+        },
+        "groups": [
+          [
+            "governance",
+            "fiduciary",
+            "accountability",
+            "transparency"
+          ]
+        ],
+        "n": 3
+      }
+    }
+  },
+  {
+    "sample_id": "S013",
+    "bucket": "HYBRID",
+    "query_type": "hybrid_reasoning",
+    "retrieval_mode": "hybrid_evidence",
+    "answer_style": "grounded_bullets",
+    "question": "List projects in Ghana that explicitly mention operational risks together with ratings and evaluation years.",
+    "expected_output": {
+      "canonical_answer": [
+        "GH-PRSC 6 DPL (FY08) in Ghana is a WB-funded Business & Other Services project with rating 3.0 and evaluation year 2010; the evidence states: \". the risk to the program as been identified such as: (1) further delays in carrying out the needed reforms in the energy sector; (2) the large size of the public sector, which might compromise the sustainability of the current economic expansion by limiting private sector growth and by reducing the scope for fiscal management; (3) a possible disconnect between increased health spending and improved health outcomes; (4) delays in structural reforms aimed at raising productivity throughout the economy; and (5) remaining fiduciary weaknesses that might limit the impact of the program and lead to only partial funding from development partners\""
+      ],
+      "answer_format": "concrete_gold_facts_with_metadata_and_exact_evidence_snippets"
+    },
+    "retrieval_expectations": {
+      "must_use_graph_filters": true,
+      "must_use_vector_search": true,
+      "must_retrieve_evidence_nodes": true,
+      "required_filters": {
+        "country": "Ghana"
+      }
+    },
+    "expected_risk_types": [
+      "general operational risk"
+    ],
+    "expected_severity_levels": [
+      "medium"
+    ],
+    "required_risk_concepts": [
+      "operational risk"
+    ],
+    "grounding_rules": {
+      "require_exact_evidence": true,
+      "require_grounded_entities": true,
+      "forbid_country_inference": true,
+      "forbid_external_knowledge": true
+    },
+    "expected_entities": {
+      "countries": [
+        "Ghana"
+      ],
+      "metadata_fields": [
+        "rating",
+        "eval_year"
+      ]
+    },
+    "forbidden_entities": {
+      "countries": [
+        "Nigeria",
+        "Kenya",
+        "Pakistan"
+      ]
+    },
+    "original_query_type": "hybrid_reasoning",
+    "reference_contexts": [
+      "ProjectID=14197 | Project=GH-PRSC 6 DPL (FY08) | Country=Ghana | Donor=WB | Sector=Business & Other Services | Rating=3.0 | EvaluationYear=2010\nEvidence: . the risk to the program as been identified such as: (1) further delays in carrying out the needed reforms in the energy sector; (2) the large size of the public sector, which might compromise the sustainability of the current economic expansion by limiting private sector growth and by reducing the scope for fiscal management; (3) a possible disconnect between increased health spending and improved health outcomes; (4) delays in structural reforms aimed at raising productivity throughout the economy; and (5) remaining fiduciary weaknesses that might limit the impact of the program and lead to only partial funding from development partners"
+    ],
+    "matched_dataset_rows": [
+      {
+        "project_id": "14197",
+        "project_title": "GH-PRSC 6 DPL (FY08)",
+        "country": "Ghana",
+        "donor": "WB",
+        "sector": "Business & Other Services",
+        "rating": 3.0,
+        "eval_year": 2010,
+        "match_score": 24
+      }
+    ],
+    "refinement_notes": {
+      "support_status": "exact",
+      "normalized_query_type_from": null,
+      "matching_rule": {
+        "norm_qt": "hybrid_reasoning",
+        "filters": {
+          "country": "Ghana"
+        },
+        "groups": [
+          [
+            "operational",
+            "implementation",
+            "capacity"
+          ],
+          [
+            "risk",
+            "risks",
+            "constraint",
+            "constraints",
+            "barrier",
+            "barriers",
+            "delay",
+            "delays",
+            "failure",
+            "failures",
+            "problem",
+            "problems"
+          ]
+        ],
+        "n": 1
+      }
+    }
+  },
+  {
+    "sample_id": "S014",
+    "bucket": "HYBRID",
+    "query_type": "temporal_analysis",
+    "retrieval_mode": "hybrid_evidence",
+    "answer_style": "grounded_summary",
+    "question": "Extract evaluation years for AFRICANDB-funded projects explicitly related to governance, transparency, accountability, or economic and financial governance.",
+    "expected_output": {
+      "canonical_answer": [
+        "Project name: Governance and Economic Competitiveness Support Programme (GECSP)  ( including  the supplementary  Grant and Loan for the Governance and Economic Competitiveness Support Programme (SGECSP) in Tanzania is a AfricanDB-funded Unknown project with rating 5.37 and evaluation year 2015; the evidence states: \"Project name: Governance and Economic Competitiveness Support Programme (GECSP) ( including the supplementary Grant and Loan for the Governance and Economic Competitiveness Support Programme (SG...\"",
+        "Support for Fiscal Transparency and Accountability (S-FTA) in Zambia is a AfricanDB-funded Other Multisector project with rating 3.44 and evaluation year 2007; the evidence states: \"Support for Fiscal Transparency and Accountability (S-FTA) Description du projet : Support for Fiscal Transparency and Accountability (S-FTA) Other Multisector Titre: Support for Fiscal Transparency...\"",
+        "Second Governance and Poverty Reduction Support Grant  II (GPRSG II) in Malawi is a AfricanDB-funded Other Multisector project with rating 5.46 and evaluation year 2011; the evidence states: \"Second Governance and Poverty Reduction Support Grant II (GPRSG II) Description du projet : Second Governance and Poverty Reduction Support Grant II (GPRSG II) Other Multisector Titre: Se...\"",
+        "Institutional Support Project for Good Governance II (ISPGG II) in Tanzania is a AfricanDB-funded Unknown project with rating 5.37 and evaluation year 2015; the evidence states: \"Institutional Support Project for Good Governance II (ISPGG II) Description du projet : Institutional Support Project for Good Governance II (ISPGG II) Titre: Institutional Support Project for Good Governance II (ISPGG...\"",
+        "ECONOMIC AND FINANCIAL GOVERNANCE OPERATION – PHASE 1 & PHASE 2 in Gambia, The is a AfricanDB-funded Unknown project with rating 4.93 and evaluation year 2014; the evidence states: \"ECONOMIC AND FINANCIAL GOVERNANCE OPERATION – PHASE 1 & PHASE 2 Description du projet : ECONOMIC AND FINANCIAL GOVERNANCE OPERATION – PHASE 1 & PHASE 2 Titre: ECONOMIC AND FINANCIAL GOVERNANCE OPERATION...\"",
+        "Institutional Support for Governance and Poverty Reduction in Ghana is a AfricanDB-funded Other Multisector project with rating 4.8 and evaluation year 2009; the evidence states: \"Institutional Support for Governance and Poverty Reduction Description du projet : Institutional Support for Governance and Poverty Reduction Other Multisector Titre: Institutional Support for Governance an...\""
+      ],
+      "answer_format": "concrete_gold_facts_with_metadata_and_exact_evidence_snippets"
+    },
+    "retrieval_expectations": {
+      "must_use_graph_filters": true,
+      "must_use_vector_search": true,
+      "must_use_temporal_metadata": true,
+      "must_retrieve_evidence_nodes": true,
+      "required_filters": {
+        "donor": [
+          "AFRICANDB"
+        ]
+      }
+    },
+    "expected_risk_types": [
+      "governance weaknesses"
+    ],
+    "expected_severity_levels": [
+      "medium",
+      "high"
+    ],
+    "required_risk_concepts": [
+      "governance weaknesses"
+    ],
+    "grounding_rules": {
+      "require_exact_evidence": true,
+      "forbid_external_knowledge": true,
+      "forbid_year_inference": true,
+      "forbid_generalization": true
+    },
+    "expected_entities": {
+      "metadata_fields": [
+        "eval_year"
+      ]
+    },
+    "original_query_type": "temporal_risk_analysis",
+    "reference_contexts": [
+      "ProjectID=640 | Project=Project name: Governance and Economic Competitiveness Support Programme (GECSP)  ( including  the supplementary  Grant and Loan for the Governance and Economic Competitiveness Support Programme (SGECSP) | Country=Tanzania | Donor=AfricanDB | Sector=Unknown | Rating=5.37 | EvaluationYear=2015\nEvidence: Project name: Governance and Economic Competitiveness Support Programme (GECSP) ( including the supplementary Grant and Loan for the Governance and Economic Competitiveness Support Programme (SGECSP) Description du projet : Project name: Governance and Economic Competitiveness Support Programme (GECSP) ( including the supplementary Grant and Loan for the Governa...",
+      "ProjectID=690 | Project=Support for Fiscal Transparency and Accountability (S-FTA) | Country=Zambia | Donor=AfricanDB | Sector=Other Multisector | Rating=3.44 | EvaluationYear=2007\nEvidence: Support for Fiscal Transparency and Accountability (S-FTA) Description du projet : Support for Fiscal Transparency and Accountability (S-FTA) Other Multisector Titre: Support for Fiscal Transparency and Accountability (S-FTA). Description: Description du projet : Support for Fiscal Transparency and Accountability (S-FTA). Résumé:",
+      "ProjectID=451 | Project=Second Governance and Poverty Reduction Support Grant  II (GPRSG II) | Country=Malawi | Donor=AfricanDB | Sector=Other Multisector | Rating=5.46 | EvaluationYear=2011\nEvidence: Second Governance and Poverty Reduction Support Grant II (GPRSG II) Description du projet : Second Governance and Poverty Reduction Support Grant II (GPRSG II) Other Multisector Titre: Second Governance and Poverty Reduction Support Grant II (GPRSG II). Description: Description du projet : Second Governance and Poverty Reduction Support Grant II (GPRSG II...",
+      "ProjectID=637 | Project=Institutional Support Project for Good Governance II (ISPGG II) | Country=Tanzania | Donor=AfricanDB | Sector=Unknown | Rating=5.37 | EvaluationYear=2015\nEvidence: Institutional Support Project for Good Governance II (ISPGG II) Description du projet : Institutional Support Project for Good Governance II (ISPGG II) Titre: Institutional Support Project for Good Governance II (ISPGG II). Description: Description du projet : Institutional Support Project for Good Governance II (ISPGG II). Résumé:",
+      "ProjectID=265 | Project=ECONOMIC AND FINANCIAL GOVERNANCE OPERATION – PHASE 1 & PHASE 2 | Country=Gambia, The | Donor=AfricanDB | Sector=Unknown | Rating=4.93 | EvaluationYear=2014\nEvidence: ECONOMIC AND FINANCIAL GOVERNANCE OPERATION – PHASE 1 & PHASE 2 Description du projet : ECONOMIC AND FINANCIAL GOVERNANCE OPERATION – PHASE 1 & PHASE 2 Titre: ECONOMIC AND FINANCIAL GOVERNANCE OPERATION – PHASE 1 & PHASE 2. Description: Description du projet : ECONOMIC AND FINANCIAL GOVERNANCE OPERATION – PHASE 1 & PHASE 2. Résumé:",
+      "ProjectID=221 | Project=Institutional Support for Governance and Poverty Reduction | Country=Ghana | Donor=AfricanDB | Sector=Other Multisector | Rating=4.8 | EvaluationYear=2009\nEvidence: Institutional Support for Governance and Poverty Reduction Description du projet : Institutional Support for Governance and Poverty Reduction Other Multisector Titre: Institutional Support for Governance and Poverty Reduction. Description: Description du projet : Institutional Support for Governance and Poverty Reduction. Résumé:"
+    ],
+    "matched_dataset_rows": [
+      {
+        "project_id": "640",
+        "project_title": "Project name: Governance and Economic Competitiveness Support Programme (GECSP)  ( including  the supplementary  Grant and Loan for the Governance and Economic Competitiveness Support Programme (SGECSP)",
+        "country": "Tanzania",
+        "donor": "AfricanDB",
+        "sector": "Unknown",
+        "rating": 5.37,
+        "eval_year": 2015,
+        "match_score": 8
+      },
+      {
+        "project_id": "690",
+        "project_title": "Support for Fiscal Transparency and Accountability (S-FTA)",
+        "country": "Zambia",
+        "donor": "AfricanDB",
+        "sector": "Other Multisector",
+        "rating": 3.44,
+        "eval_year": 2007,
+        "match_score": 8
+      },
+      {
+        "project_id": "451",
+        "project_title": "Second Governance and Poverty Reduction Support Grant  II (GPRSG II)",
+        "country": "Malawi",
+        "donor": "AfricanDB",
+        "sector": "Other Multisector",
+        "rating": 5.46,
+        "eval_year": 2011,
+        "match_score": 4
+      },
+      {
+        "project_id": "637",
+        "project_title": "Institutional Support Project for Good Governance II (ISPGG II)",
+        "country": "Tanzania",
+        "donor": "AfricanDB",
+        "sector": "Unknown",
+        "rating": 5.37,
+        "eval_year": 2015,
+        "match_score": 4
+      },
+      {
+        "project_id": "265",
+        "project_title": "ECONOMIC AND FINANCIAL GOVERNANCE OPERATION – PHASE 1 & PHASE 2",
+        "country": "Gambia, The",
+        "donor": "AfricanDB",
+        "sector": "Unknown",
+        "rating": 4.93,
+        "eval_year": 2014,
+        "match_score": 4
+      },
+      {
+        "project_id": "221",
+        "project_title": "Institutional Support for Governance and Poverty Reduction",
+        "country": "Ghana",
+        "donor": "AfricanDB",
+        "sector": "Other Multisector",
+        "rating": 4.8,
+        "eval_year": 2009,
+        "match_score": 4
+      }
+    ],
+    "refinement_notes": {
+      "support_status": "exact",
+      "normalized_query_type_from": "temporal_risk_analysis",
+      "matching_rule": {
+        "norm_qt": "temporal_analysis",
+        "filters": {
+          "donor": "AfricanDB"
+        },
+        "groups": [
+          [
+            "governance",
+            "corruption",
+            "fiduciary",
+            "accountability",
+            "transparency"
+          ]
+        ],
+        "n": 6
+      }
+    }
+  },
+  {
+    "sample_id": "S010",
+    "bucket": "HYBRID",
+    "query_type": "consistency_check",
+    "retrieval_mode": "hybrid_evidence",
+    "answer_style": "grounded_bullets",
+    "question": "Find highly rated Transport & Storage projects that still explicitly mention procurement bottlenecks or delays.",
+    "expected_output": {
+      "canonical_answer": [
+        "RAILWAYS MODERNIZ. I in India is a WB-funded Transport & Storage project with rating 5.0 and evaluation year 1997; the evidence states: \"...transporting track material. The project, moreover provides advisory services and training in manpower planning and track related services. The principal risk is in implementation delays. This risk is being minimized by allowing advance procurement of equipment needed to implement renewal work and by selecting as the major project component an item which is...\"",
+        "HIGHWAYS II in Uruguay is a WB-funded Transport & Storage project with rating 5.0 and evaluation year 1993; the evidence states: \"...n institutional effort to strenghthen long-term programming and executing capacity of road rehabilitation and reconstruction as well as of transport planning and coordination. The procurement phase of the project presents no special risks. Past experience with similar projects in Uruguay shows that delays in project implementation of one or two years were co...\"",
+        "PORTS in Uruguay is a WB-funded Transport & Storage project with rating 5.0 and evaluation year 1990; the evidence states: \"PORTS The proposed project consists of: (i) acquisition of equipment and modification of an existing wharf for use as a container and bulk cargo terminal; (ii) procurement of equipment and improvement of pavement and sheds for general cargo operations; (iii) purchase of two harbor tugs; (iv) acquisition of a bucket dredge with auxiliary e...\""
+      ],
+      "answer_format": "concrete_gold_facts_with_metadata_and_exact_evidence_snippets"
+    },
+    "retrieval_expectations": {
+      "must_use_graph_filters": true,
+      "must_use_vector_search": true,
+      "must_retrieve_evidence_nodes": true,
+      "required_filters": {
+        "sector": "Transport & Storage"
+      }
+    },
+    "expected_severity_levels": [
+      "medium",
+      "high"
+    ],
+    "expected_risk_types": [
+      "procurement delays",
+      "implementation delays"
+    ],
+    "required_risk_concepts": [
+      "procurement",
+      "bottleneck",
+      "delay",
+      "implementation delay"
+    ],
+    "grounding_rules": {
+      "require_exact_evidence": true,
+      "require_grounded_entities": true,
+      "forbid_external_knowledge": true
+    },
+    "expected_entities": {
+      "sectors": [
+        "Transport & Storage"
+      ]
+    },
+    "forbidden_entities": {
+      "sectors": [
+        "Health",
+        "Education"
+      ]
+    },
+    "original_query_type": "risk_consistency_check",
+    "reference_contexts": [
+      "ProjectID=15323 | Project=RAILWAYS MODERNIZ. I | Country=India | Donor=WB | Sector=Transport & Storage | Rating=5.0 | EvaluationYear=1997\nEvidence: ..., especially the major trunk routes connecting India's four major cities : New Delhi, Bombay, Madras, and Calcutta and provision of track equipment and rolling stock for transporting track material. The project, moreover provides advisory services and training in manpower planning and track related services. The principal risk is in implementation delays. This risk is being minimized by allowing advance procurement of equipment needed to implement renewal work and by selecting as the major project component an item which is free of the complex design and procurement issues which have characterized recent projects with IR. The Third Railway Modernization Project consists of : (a) renewal and...",
+      "ProjectID=20487 | Project=HIGHWAYS II | Country=Uruguay | Donor=WB | Sector=Transport & Storage | Rating=5.0 | EvaluationYear=1993\nEvidence: ...proving the integration of the northern area of the country and the links from neighboring Brazil to Montevideo, Uruguay's capital and major port, and setting in motion an institutional effort to strenghthen long-term programming and executing capacity of road rehabilitation and reconstruction as well as of transport planning and coordination. The procurement phase of the project presents no special risks. Past experience with similar projects in Uruguay shows that delays in project implementation of one or two years were common, mainly because of inadequate project management. To help overcome this problem, the proposed project includes strenghthening of civil works supervision by an experi...",
+      "ProjectID=20490 | Project=PORTS | Country=Uruguay | Donor=WB | Sector=Transport & Storage | Rating=5.0 | EvaluationYear=1990\nEvidence: PORTS The proposed project consists of: (i) acquisition of equipment and modification of an existing wharf for use as a container and bulk cargo terminal; (ii) procurement of equipment and improvement of pavement and sheds for general cargo operations; (iii) purchase of two harbor tugs; (iv) acquisition of a bucket dredge with auxiliary equipment and of a suction-hopper dredge; (v) technical assistance to ANP for execution of the investments included in the development program, institutional strengthening..."
+    ],
+    "matched_dataset_rows": [
+      {
+        "project_id": "15323",
+        "project_title": "RAILWAYS MODERNIZ. I",
+        "country": "India",
+        "donor": "WB",
+        "sector": "Transport & Storage",
+        "rating": 5.0,
+        "eval_year": 1997,
+        "match_score": 12
+      },
+      {
+        "project_id": "20487",
+        "project_title": "HIGHWAYS II",
+        "country": "Uruguay",
+        "donor": "WB",
+        "sector": "Transport & Storage",
+        "rating": 5.0,
+        "eval_year": 1993,
+        "match_score": 9
+      },
+      {
+        "project_id": "20490",
+        "project_title": "PORTS",
+        "country": "Uruguay",
+        "donor": "WB",
+        "sector": "Transport & Storage",
+        "rating": 5.0,
+        "eval_year": 1990,
+        "match_score": 9
+      }
+    ],
+    "refinement_notes": {
+      "support_status": "exact",
+      "normalized_query_type_from": "risk_consistency_check",
+      "matching_rule": {
+        "norm_qt": "consistency_check",
+        "filters": {
+          "sector": "Transport & Storage"
+        },
+        "groups": [
+          [
+            "procurement"
+          ],
+          [
+            "bottleneck",
+            "bottlenecks",
+            "delay",
+            "delays"
+          ]
+        ],
+        "rating_min": 4.5,
+        "n": 6
+      }
+    }
+  },
+  {
+    "sample_id": "S015",
+    "bucket": "HYBRID",
+    "query_type": "hybrid_reasoning",
+    "retrieval_mode": "hybrid_evidence",
+    "answer_style": "grounded_bullets",
+    "question": "Identify highly rated Agriculture projects that explicitly mention drought or flood conditions, together with donors and evaluation years.",
+    "expected_output": {
+      "canonical_answer": [
+        "BO EL NINO EMERGENCY in Bolivia is a WB-funded Agriculture project with rating 5.0 and evaluation year 2001; the evidence states: \"Titre: BO EL NINO EMERGENCY. Description: The objectives of the El Nino Emergency Assistance Project for Bolivia are to help reduce the loss of human life and a deterioration of living standards that may result from the floods and/or droughts caused by the 1997-98 El Nino event; 2) to assist in reducing the expected loss of, or damage to, economic and social infrastructure and disruption of economic activity; 3) to assist in the rehabilitation and reconstruction of damaged infrastructure facilities; and 4) to help restore agricultural productive capacity for the next growing season in areas possibly affected by drought. There are five components. The first consists of flood prevention works, drought mitigation works, and essential equi...\"",
+        "CN-Water Conservation in China is a WB-funded Agriculture project with rating 6.0 and evaluation year 2007; the evidence states: \"...s, including land-leveling, non-tillage in the dry season, deep plowing in the rainy season, and soil fertility improvements such as using green manure and stalk, organic and plastic mulching, cropping pattern adjustments, seeds improvement and development of drought resistent varieties, balanced fertilzation, and improved planting and cultivation techniques; 3) Forestry and environmental monitoring; and 4) Institutional development, including training, technical assistance and research as well as establishing and strengthening operation and maintenance entities made up mostly of water users.. Résumé:\"",
+        "NRDP BAHIA in Brazil is a WB-funded Agriculture project with rating 5.0 and evaluation year 1997; the evidence states: \"...te and regional institutional capacity to provide efficient agricultural services to small farmers; and (d) greater water resource development and technology generation and diffusion. This latter objective will decrease small farmer vulnerability to recurring drought cycles. The project, itself, will support water resource development for both agricultural and domestic use, agricultural research at the state and regional levels, rural extension, investment credit, marketing services, funding for community subprojects, and project administration and training.. Résumé:\"",
+        "HENAN AGRIC. DEVT. in China is a WB-funded Agriculture project with rating 5.0 and evaluation year 2002; the evidence states: \"...ellow River Diversion Schemes (YRDS) and sink 4,900 wells for conjunctive water use within the schemes; (b) sink 8,900 wells and rehabilitate another 3,600 in areas outside the YRDSs; (c) eliminate water logging and salinity problems by providing drainage and flood protection schemes; (d) provide needed inputs; (e) strengthen research and extension; (f) increase efficiency of livestock production through better feed, breeds, and veterinary services; (g) develop low-lying areas for fish production; and (h) invest in agroprocessing and agroindustry so as to utilize project outputs and by-products. The project will strengthen overall project management and environmental protection programs by providing equipment, technical assistance and training.. Résumé:\"",
+        "GY \"EL NINO\" Emergency Assistance Proj in Guyana is a WB-funded Agriculture project with rating 5.0 and evaluation year 2003; the evidence states: \"Titre: GY \"EL NINO\" Emergency Assistance Proj. Description: The El Nino Emergency Assistance Project will help a) restore the country's agricultural capacity in drought-stricken areas; b) provide safe and reliable potable water service to marginal urban and remote hinterland and riverine communities affected by droughts; and c) restore flood protection in low-lying areas of city of Georgetown. The project consists of four components. First, Agricultural Production Capacity Recovery and Regeneration Program will support strengthening the drainage and irrigation, and upgrading facilities in selected stations nationwide of the hydrometeorological network. Second, Potable Water Servi...\"",
+        "EMERG. DROUGHT RECOV in Morocco is a WB-funded Agriculture project with rating 6.0 and evaluation year 1999; the evidence states: \"Titre: EMERG. DROUGHT RECOV. Description: The objectives of the Emergency Drought Recovery Project are to: 1) alleviate the impact of current drought through measures to regenerate productive capacity in crop and livestock production, improve rural roads and potable water supply which while generating current income for the affected populations, will also strengthen the capacity of the government to mitigate the impact of future droughts; and 2) assist in enhancing institutional capacity for drought management. The project will be targ...\""
+      ],
+      "answer_format": "concrete_gold_facts_with_metadata_and_exact_evidence_snippets"
+    },
+    "retrieval_expectations": {
+      "must_use_graph_filters": true,
+      "must_use_vector_search": true,
+      "must_use_temporal_metadata": true,
+      "must_retrieve_evidence_nodes": true,
+      "required_filters": {
+        "sector": "Agriculture"
+      },
+      "required_keywords": [
+        "drought",
+        "flood"
+      ]
+    },
+    "grounding_rules": {
+      "require_exact_evidence": true,
+      "require_grounded_entities": true,
+      "forbid_external_knowledge": true,
+      "forbid_year_inference": true
+    },
+    "expected_entities": {
+      "sectors": [
+        "Agriculture"
+      ],
+      "metadata_fields": [
+        "donor",
+        "eval_year"
+      ]
+    },
+    "expected_evidence_patterns": [
+      "drought",
+      "flood"
+    ],
+    "original_query_type": "hybrid_reasoning",
+    "reference_contexts": [
+      "ProjectID=12024 | Project=BO EL NINO EMERGENCY | Country=Bolivia | Donor=WB | Sector=Agriculture | Rating=5.0 | EvaluationYear=2001\nEvidence: Titre: BO EL NINO EMERGENCY. Description: The objectives of the El Nino Emergency Assistance Project for Bolivia are to help reduce the loss of human life and a deterioration of living standards that may result from the floods and/or droughts caused by the 1997-98 El Nino event; 2) to assist in reducing the expected loss of, or damage to, economic and social infrastructure and disruption of economic activity; 3) to assist in the rehabilitation and reconstruction of damaged infrastructure facilities; and 4) to help restore agricultural productive capacity for the next growing season in areas possibly affected by drought. There are five components. The first consists of flood prevention works, drought mitigation works, and essential equi...",
+      "ProjectID=12817 | Project=CN-Water Conservation | Country=China | Donor=WB | Sector=Agriculture | Rating=6.0 | EvaluationYear=2007\nEvidence: ...s, including land-leveling, non-tillage in the dry season, deep plowing in the rainy season, and soil fertility improvements such as using green manure and stalk, organic and plastic mulching, cropping pattern adjustments, seeds improvement and development of drought resistent varieties, balanced fertilzation, and improved planting and cultivation techniques; 3) Forestry and environmental monitoring; and 4) Institutional development, including training, technical assistance and research as well as establishing and strengthening operation and maintenance entities made up mostly of water users.. Résumé:",
+      "ProjectID=12184 | Project=NRDP BAHIA | Country=Brazil | Donor=WB | Sector=Agriculture | Rating=5.0 | EvaluationYear=1997\nEvidence: ...te and regional institutional capacity to provide efficient agricultural services to small farmers; and (d) greater water resource development and technology generation and diffusion. This latter objective will decrease small farmer vulnerability to recurring drought cycles. The project, itself, will support water resource development for both agricultural and domestic use, agricultural research at the state and regional levels, rural extension, investment credit, marketing services, funding for community subprojects, and project administration and training.. Résumé:",
+      "ProjectID=12687 | Project=HENAN AGRIC. DEVT. | Country=China | Donor=WB | Sector=Agriculture | Rating=5.0 | EvaluationYear=2002\nEvidence: ...ellow River Diversion Schemes (YRDS) and sink 4,900 wells for conjunctive water use within the schemes; (b) sink 8,900 wells and rehabilitate another 3,600 in areas outside the YRDSs; (c) eliminate water logging and salinity problems by providing drainage and flood protection schemes; (d) provide needed inputs; (e) strengthen research and extension; (f) increase efficiency of livestock production through better feed, breeds, and veterinary services; (g) develop low-lying areas for fish production; and (h) invest in agroprocessing and agroindustry so as to utilize project outputs and by-products. The project will strengthen overall project management and environmental protection programs by providing equipment, technical assistance and training.. Résumé:",
+      "ProjectID=14470 | Project=GY \"EL NINO\" Emergency Assistance Proj | Country=Guyana | Donor=WB | Sector=Agriculture | Rating=5.0 | EvaluationYear=2003\nEvidence: Titre: GY \"EL NINO\" Emergency Assistance Proj. Description: The El Nino Emergency Assistance Project will help a) restore the country's agricultural capacity in drought-stricken areas; b) provide safe and reliable potable water service to marginal urban and remote hinterland and riverine communities affected by droughts; and c) restore flood protection in low-lying areas of city of Georgetown. The project consists of four components. First, Agricultural Production Capacity Recovery and Regeneration Program will support strengthening the drainage and irrigation, and upgrading facilities in selected stations nationwide of the hydrometeorological network. Second, Potable Water Servi...",
+      "ProjectID=16631 | Project=EMERG. DROUGHT RECOV | Country=Morocco | Donor=WB | Sector=Agriculture | Rating=6.0 | EvaluationYear=1999\nEvidence: Titre: EMERG. DROUGHT RECOV. Description: The objectives of the Emergency Drought Recovery Project are to: 1) alleviate the impact of current drought through measures to regenerate productive capacity in crop and livestock production, improve rural roads and potable water supply which while generating current income for the affected populations, will also strengthen the capacity of the government to mitigate the impact of future droughts; and 2) assist in enhancing institutional capacity for drought management. The project will be targ..."
+    ],
+    "matched_dataset_rows": [
+      {
+        "project_id": "12024",
+        "project_title": "BO EL NINO EMERGENCY",
+        "country": "Bolivia",
+        "donor": "WB",
+        "sector": "Agriculture",
+        "rating": 5.0,
+        "eval_year": 2001,
+        "match_score": 12
+      },
+      {
+        "project_id": "12817",
+        "project_title": "CN-Water Conservation",
+        "country": "China",
+        "donor": "WB",
+        "sector": "Agriculture",
+        "rating": 6.0,
+        "eval_year": 2007,
+        "match_score": 12
+      },
+      {
+        "project_id": "12184",
+        "project_title": "NRDP BAHIA",
+        "country": "Brazil",
+        "donor": "WB",
+        "sector": "Agriculture",
+        "rating": 5.0,
+        "eval_year": 1997,
+        "match_score": 12
+      },
+      {
+        "project_id": "12687",
+        "project_title": "HENAN AGRIC. DEVT.",
+        "country": "China",
+        "donor": "WB",
+        "sector": "Agriculture",
+        "rating": 5.0,
+        "eval_year": 2002,
+        "match_score": 12
+      },
+      {
+        "project_id": "14470",
+        "project_title": "GY \"EL NINO\" Emergency Assistance Proj",
+        "country": "Guyana",
+        "donor": "WB",
+        "sector": "Agriculture",
+        "rating": 5.0,
+        "eval_year": 2003,
+        "match_score": 12
+      },
+      {
+        "project_id": "16631",
+        "project_title": "EMERG. DROUGHT RECOV",
+        "country": "Morocco",
+        "donor": "WB",
+        "sector": "Agriculture",
+        "rating": 6.0,
+        "eval_year": 1999,
+        "match_score": 12
+      }
+    ],
+    "refinement_notes": {
+      "support_status": "exact",
+      "normalized_query_type_from": null,
+      "matching_rule": {
+        "norm_qt": "hybrid_reasoning",
+        "filters": {
+          "sector": "Agriculture"
+        },
+        "groups": [
+          [
+            "drought",
+            "flood"
+          ]
+        ],
+        "rating_min": 5.0,
+        "n": 6
+      }
+    }
+  },
+  {
+    "sample_id": "S036",
+    "bucket": "HYBRID",
+    "query_type": "hybrid_reasoning",
+    "retrieval_mode": "hybrid_evidence",
+    "answer_style": "grounded_bullets",
+    "question": "Find highly rated Education projects that explicitly mention staffing or manpower shortages, weak implementation capacity, or implementation delays, together with countries and evaluation years.",
+    "expected_output": {
+      "canonical_answer": [
+        "EDUCATION AND TRAINI in Maldives is a WB-funded Post-Secondary Education project with rating 6.0 and evaluation year 2002; the evidence states: \"Titre: EDUCATION AND TRAINI. Description: The Education and Training Project aims to alleviate the shortage of skilled manpower through the expansion and upgrading of secondary education. Specifically the project will : (i)  finance a national scholarship program of about 171 study-years of overseas fellowships for higher level training; (ii) upgrade the quality of upper secondary education at the Science Education Center through the provision 28 study years of fellowships, equipment and learning materials; (iii) create secondary education opportunities in the atolls through the establishment of a regional secondary sch...\"",
+        "EDUCATION in Maldives is a WB-funded Secondary Education project with rating 6.0 and evaluation year 2002; the evidence states: \"Titre: EDUCATION. Description: The objectives of the Second Education and Training Project are as follows: to improve primary and secondary education quality, targeting opportunities for the poor, and providing better access in the atolls; reduce the shortage of teachers; upgrade atoll primary teachers; focus on greater female participation; reduce skill shortages; upgrade staff at the health, vocational, management and teacher training institutions; increase fellowship training opportunities by allocating training to both public and private sector recipients; and strengthen financial management of the education sector. To achieve these objectives the project will: 1) establish an in-country lower secondary teacher training program and strengthen pre- and in-service pr...\"",
+        "NON-FORMAL VOC.TRNG. in Turkey is a WB-funded Secondary Education project with rating 5.0 and evaluation year 1997; the evidence states: \"...ect further includes the establishment of production revolving funds to enable the training institutions to generate additional revenues through the production of items for sale.  The project will make a valuable contribution towards meeting critical manpower shortages which constrain economic growth in manufacturing industries and will also significantly increase basic skill training to improve employment opportunities for disadvantaged groups.. Résumé:\"",
+        "EDUCATION V in Kenya is a WB-funded Education, Level Unspecified project with rating 5.0 and evaluation year 1992; the evidence states: \"...for business education in Kenya and possible development of programs to meet such needs. No major risks are envisaged. However, certain lessons learned from past experience are addressed in the proposed project. The project design is expected to help avoid a shortage of qualified teaching staff for the project institutions (through inclusion in the project of necessary specialist services and fellowships), minimize implementation delays (through strengthening the Project Implementation Unit, PIU), and ensure appropriate coordination between the PIU and the ministries involved in the project.. Résumé:\"",
+        "KH-Flood Emergency Rehabilitation Proj in Cambodia is a WB-funded Education, Level Unspecified project with rating 5.0 and evaluation year 2007; the evidence states: \"...l assist the Government in formulating a long-term strategy, aimed at reducing the country's vulnerability to flooding. Nonetheless, potential risks include the occurrence of flooding during project implementation, therefore damaging project investments, and, weak implementation capacity, and delays due to slow procurement processes. However, implementation risks will be minimized by using existing agencies, while damage from recurring floods would be minimized by assisting the Government in developing a long-term strategy to reduce vulnerability to floods.. Résumé:\"",
+        "NE - PEAC II - (Pub.Exp.Adj.Cr.) in Niger is a WB-funded Education, Level Unspecified project with rating 5.0 and evaluation year 2005; the evidence states: \"...n risks could influence the expected outcomes of the proposed credit: (i) domestic political unrest and or external factors, including a shortfall in donor support, adverse climatic conditions, and social and political upheavals in neighboring countries; (ii) weak institutional, managerial and administrative capacity; (iii) slippages in key reforms; and (iv) growth and macroeconomic scenarios may not materialize. These risks are mitigated by the strength of the Government's ownership and commitment to implement the proposed measures, by an active policy dialogue between the Bank and the Government, and by donor's efforts to provide technical assistance to improve capacity-building , The project will be released in two tranches.. Résumé:\""
+      ],
+      "answer_format": "concrete_gold_facts_with_metadata_and_exact_evidence_snippets"
+    },
+    "retrieval_expectations": {
+      "must_use_graph_filters": true,
+      "must_use_vector_search": true,
+      "must_use_temporal_metadata": true,
+      "must_retrieve_evidence_nodes": true
+    },
+    "expected_risk_types": [
+      "capacity constraints",
+      "implementation delays"
+    ],
+    "required_risk_concepts": [
+      "shortage",
+      "capacity",
+      "implementation delay"
+    ],
+    "grounding_rules": {
+      "require_exact_evidence": true,
+      "require_grounded_entities": true,
+      "forbid_external_knowledge": true,
+      "forbid_year_inference": true
+    },
+    "expected_entities": {
+      "metadata_fields": [
+        "country",
+        "eval_year"
+      ]
+    },
+    "expected_evidence_patterns": [
+      "shortage",
+      "weak implementation capacity",
+      "weak institutional",
+      "implementation delays"
+    ],
+    "original_query_type": "hybrid_reasoning",
+    "reference_contexts": [
+      "ProjectID=16854 | Project=EDUCATION AND TRAINI | Country=Maldives | Donor=WB | Sector=Post-Secondary Education | Rating=6.0 | EvaluationYear=2002\nEvidence: Titre: EDUCATION AND TRAINI. Description: The Education and Training Project aims to alleviate the shortage of skilled manpower through the expansion and upgrading of secondary education. Specifically the project will : (i)  finance a national scholarship program of about 171 study-years of overseas fellowships for higher level training; (ii) upgrade the quality of upper secondary education at the Science Education Center through the provision 28 study years of fellowships, equipment and learning materials; (iii) create secondary education opportunities in the atolls through the establishment of a regional secondary sch...",
+      "ProjectID=16857 | Project=EDUCATION | Country=Maldives | Donor=WB | Sector=Secondary Education | Rating=6.0 | EvaluationYear=2002\nEvidence: Titre: EDUCATION. Description: The objectives of the Second Education and Training Project are as follows: to improve primary and secondary education quality, targeting opportunities for the poor, and providing better access in the atolls; reduce the shortage of teachers; upgrade atoll primary teachers; focus on greater female participation; reduce skill shortages; upgrade staff at the health, vocational, management and teacher training institutions; increase fellowship training opportunities by allocating training to both public and private sector recipients; and strengthen financial management of the education sector. To achieve these objectives the project will: 1) establish an in-country lower secondary teacher training program and strengthen pre- and in-service pr...",
+      "ProjectID=20070 | Project=NON-FORMAL VOC.TRNG. | Country=Turkey | Donor=WB | Sector=Secondary Education | Rating=5.0 | EvaluationYear=1997\nEvidence: ...ect further includes the establishment of production revolving funds to enable the training institutions to generate additional revenues through the production of items for sale.  The project will make a valuable contribution towards meeting critical manpower shortages which constrain economic growth in manufacturing industries and will also significantly increase basic skill training to improve employment opportunities for disadvantaged groups.. Résumé:",
+      "ProjectID=15875 | Project=EDUCATION V | Country=Kenya | Donor=WB | Sector=Education, Level Unspecified | Rating=5.0 | EvaluationYear=1992\nEvidence: ...for business education in Kenya and possible development of programs to meet such needs. No major risks are envisaged. However, certain lessons learned from past experience are addressed in the proposed project. The project design is expected to help avoid a shortage of qualified teaching staff for the project institutions (through inclusion in the project of necessary specialist services and fellowships), minimize implementation delays (through strengthening the Project Implementation Unit, PIU), and ensure appropriate coordination between the PIU and the ministries involved in the project.. Résumé:",
+      "ProjectID=16036 | Project=KH-Flood Emergency Rehabilitation Proj | Country=Cambodia | Donor=WB | Sector=Education, Level Unspecified | Rating=5.0 | EvaluationYear=2007\nEvidence: ...l assist the Government in formulating a long-term strategy, aimed at reducing the country's vulnerability to flooding. Nonetheless, potential risks include the occurrence of flooding during project implementation, therefore damaging project investments, and, weak implementation capacity, and delays due to slow procurement processes. However, implementation risks will be minimized by using existing agencies, while damage from recurring floods would be minimized by assisting the Government in developing a long-term strategy to reduce vulnerability to floods.. Résumé:",
+      "ProjectID=17735 | Project=NE - PEAC II - (Pub.Exp.Adj.Cr.) | Country=Niger | Donor=WB | Sector=Education, Level Unspecified | Rating=5.0 | EvaluationYear=2005\nEvidence: ...n risks could influence the expected outcomes of the proposed credit: (i) domestic political unrest and or external factors, including a shortfall in donor support, adverse climatic conditions, and social and political upheavals in neighboring countries; (ii) weak institutional, managerial and administrative capacity; (iii) slippages in key reforms; and (iv) growth and macroeconomic scenarios may not materialize. These risks are mitigated by the strength of the Government's ownership and commitment to implement the proposed measures, by an active policy dialogue between the Bank and the Government, and by donor's efforts to provide technical assistance to improve capacity-building , The project will be released in two tranches.. Résumé:"
+    ],
+    "matched_dataset_rows": [
+      {
+        "project_id": "16854",
+        "project_title": "EDUCATION AND TRAINI",
+        "country": "Maldives",
+        "donor": "WB",
+        "sector": "Post-Secondary Education",
+        "rating": 6.0,
+        "eval_year": 2002,
+        "match_score": 12
+      },
+      {
+        "project_id": "16857",
+        "project_title": "EDUCATION",
+        "country": "Maldives",
+        "donor": "WB",
+        "sector": "Secondary Education",
+        "rating": 6.0,
+        "eval_year": 2002,
+        "match_score": 12
+      },
+      {
+        "project_id": "20070",
+        "project_title": "NON-FORMAL VOC.TRNG.",
+        "country": "Turkey",
+        "donor": "WB",
+        "sector": "Secondary Education",
+        "rating": 5.0,
+        "eval_year": 1997,
+        "match_score": 12
+      },
+      {
+        "project_id": "15875",
+        "project_title": "EDUCATION V",
+        "country": "Kenya",
+        "donor": "WB",
+        "sector": "Education, Level Unspecified",
+        "rating": 5.0,
+        "eval_year": 1992,
+        "match_score": 12
+      },
+      {
+        "project_id": "16036",
+        "project_title": "KH-Flood Emergency Rehabilitation Proj",
+        "country": "Cambodia",
+        "donor": "WB",
+        "sector": "Education, Level Unspecified",
+        "rating": 5.0,
+        "eval_year": 2007,
+        "match_score": 12
+      },
+      {
+        "project_id": "17735",
+        "project_title": "NE - PEAC II - (Pub.Exp.Adj.Cr.)",
+        "country": "Niger",
+        "donor": "WB",
+        "sector": "Education, Level Unspecified",
+        "rating": 5.0,
+        "eval_year": 2005,
+        "match_score": 12
+      }
+    ],
+    "refinement_notes": {
+      "support_status": "exact",
+      "normalized_query_type_from": null,
+      "matching_rule": {
+        "norm_qt": "hybrid_reasoning",
+        "groups": [
+          [
+            "shortage",
+            "shortages",
+            "weak implementation capacity",
+            "weak institutional",
+            "implementation delays"
+          ]
+        ],
+        "rating_min": 5.0,
+        "n": 6
+      }
+    }
+  },
+  {
+    "sample_id": "S018",
+    "bucket": "HYBRID",
+    "query_type": "consistency_check",
+    "retrieval_mode": "hybrid_evidence",
+    "answer_style": "grounded_bullets",
+    "question": "Find projects with high ratings that explicitly mention governance weaknesses or operational barriers.",
+    "expected_output": {
+      "canonical_answer": [
+        "BJ-PRSC 1 in Benin is a WB-funded Population Policies/Programmes & Reproductive Health project with rating 5.0 and evaluation year 2008; the evidence states: \"...duction Strategy Paper (PRSP), by supporting key policy measures aiming at: a) bolstering the medium-term macroeconomic framework; b) improving service delivery; and, c) enhancing governance and institutional capacity. The focus of the project will be on further supporting selective cross-cutting themes, critical to improving service delivery, in particular,...\"",
+        "UY PRIDPL II / DDO in Uruguay is a WB-funded Government & Civil Society-general project with rating 5.0 and evaluation year 2011; the evidence states: \"UY PRIDPL II / DDO The Second Programmatic Reform Implementation Development Policy Loan Program (PRIDPL II) operation is consistent with the three main objective of the Country Assistance Strategy (CAS), namely: (i) reduce vulner...\"",
+        "Education Sector Dev. Support Credit II in Bangladesh is a WB-funded Secondary Education project with rating 5.0 and evaluation year 2008; the evidence states: \"...Sector Development Support Credit Project will assist the Ministry of Education (MoE) in undertaking the second phase of a medium-term reform agenda, aimed at addressing systemic governance issues in order to raise the quality, and cost-effectiveness of service delivery, and improve equity of access to secondary education. The reform agenda focuses on: 1) A...\"",
+        "CV-PRSC 4 -DPL in Cape Verde is a WB-funded Health, General project with rating 5.0 and evaluation year 2009; the evidence states: \"CV-PRSC 4 -DPL The Fourth Poverty Reduction Support Credit (PRSC-4) supports the implementation of Cape Verde's first Growth and Poverty Reduction Strategy (GPRSP-I). This one-tranche operation is a transitory one between the first and the second PRSC series, w...\"",
+        "AF Program. Support for Inst. Bldg II in Afghanistan is a WB-funded Government & Civil Society-general project with rating 5.0 and evaluation year 2013; the evidence states: \"...and supporting public administration reform, which are preconditions for a growing share of donors' assistance to be channeled through the budget. The operation also supports the implementation of reforms that lead to a more efficient allocation of fiscal resources in the areas of human development (health and education), and private sector development (inv...\"",
+        "HEALTH REFORM -SECAL in Slovak Republic is a WB-funded Health, General project with rating 5.0 and evaluation year 2008; the evidence states: \"...(b) improve the quality and cost-effectiveness of the health sector; and, (c) mitigate any possible negative impacts on health care access, especially for vulnerable populations. Implementation of the reforms supported by HSMS SECAL would contribute significantly to expenditure control in the short term, and reductions in the medium term. However, risks inc...\""
+      ],
+      "answer_format": "concrete_gold_facts_with_metadata_and_exact_evidence_snippets"
+    },
+    "retrieval_expectations": {
+      "must_use_graph_filters": true,
+      "must_use_vector_search": true,
+      "must_retrieve_evidence_nodes": true
+    },
+    "expected_risk_types": [
+      "governance weaknesses",
+      "implementation capacity"
+    ],
+    "expected_severity_levels": [
+      "medium",
+      "high"
+    ],
+    "required_risk_concepts": [
+      "governance weaknesses",
+      "implementation capacity",
+      "operational barriers"
+    ],
+    "grounding_rules": {
+      "require_exact_evidence": true,
+      "forbid_external_knowledge": true
+    },
+    "expected_entities": {
+      "metadata_fields": [
+        "rating"
+      ]
+    },
+    "original_query_type": "consistency_check",
+    "reference_contexts": [
+      "ProjectID=11500 | Project=BJ-PRSC 1 | Country=Benin | Donor=WB | Sector=Population Policies/Programmes & Reproductive Health | Rating=5.0 | EvaluationYear=2008\nEvidence: BJ-PRSC 1 The Poverty Reduction Support Credit Project is designed to help implement the Benin's December 2002 Poverty Reduction Strategy Paper (PRSP), by supporting key policy measures aiming at: a) bolstering the medium-term macroeconomic framework; b) improving service delivery; and, c) enhancing governance and institutional capacity. The focus of the project will be on further supporting selective cross-cutting themes, critical to improving service delivery, in particular, the public expenditure management reform, undertaken under the Public Expenditure Reform Adjustment Credit. Attention shall be given to three core sectors: rural water,...",
+      "ProjectID=20535 | Project=UY PRIDPL II / DDO | Country=Uruguay | Donor=WB | Sector=Government & Civil Society-general | Rating=5.0 | EvaluationYear=2011\nEvidence: UY PRIDPL II / DDO The Second Programmatic Reform Implementation Development Policy Loan Program (PRIDPL II) operation is consistent with the three main objective of the Country Assistance Strategy (CAS), namely: (i) reduce vulnerability of Uruguay's economy; (ii) sustain economic growth; and (iii) improve living standards. As the centerpiece of the CAS lending program, the PRIDPL program targets...",
+      "ProjectID=11790 | Project=Education Sector Dev. Support Credit II | Country=Bangladesh | Donor=WB | Sector=Secondary Education | Rating=5.0 | EvaluationYear=2008\nEvidence: Education Sector Dev. Support Credit II The Second Programmatic Education Sector Development Support Credit Project will assist the Ministry of Education (MoE) in undertaking the second phase of a medium-term reform agenda, aimed at addressing systemic governance issues in order to raise the quality, and cost-effectiveness of service delivery, and improve equity of access to secondary education. The reform agenda focuses on: 1) Accountability, - with reforms enforcing the establishment of institutions, and institutional mechanisms to link school subventions to objective measures of school perform...",
+      "ProjectID=13396 | Project=CV-PRSC 4 -DPL | Country=Cape Verde | Donor=WB | Sector=Health, General | Rating=5.0 | EvaluationYear=2009\nEvidence: CV-PRSC 4 -DPL The Fourth Poverty Reduction Support Credit (PRSC-4) supports the implementation of Cape Verde's first Growth and Poverty Reduction Strategy (GPRSP-I). This one-tranche operation is a transitory one between the first and the second PRSC series, which will be based on the GPRSP-II finalized by the Government at end of May 2008. The policy dialogue and the results-based framework under PRSC-4 focus on the following...",
+      "ProjectID=10999 | Project=AF Program. Support for Inst. Bldg II | Country=Afghanistan | Donor=WB | Sector=Government & Civil Society-general | Rating=5.0 | EvaluationYear=2013\nEvidence: ...operation complements a series of the International Development Association (IDA) projects, aimed at strengthening public finance management, raising fiduciary standards, and supporting public administration reform, which are preconditions for a growing share of donors' assistance to be channeled through the budget. The operation also supports the implementation of reforms that lead to a more efficient allocation of fiscal resources in the areas of human development (health and education), and private sector development (investment climate, financial sector, and state-owned enterprises). Notwithstanding, the PSIB Grants have significant country (political, security, and macroeconomic), fiduc...",
+      "ProjectID=19484 | Project=HEALTH REFORM -SECAL | Country=Slovak Republic | Donor=WB | Sector=Health, General | Rating=5.0 | EvaluationYear=2008\nEvidence: ...iate the chronic problem of arrears in the sector, encourage greater technical, and allocation efficiency, and institute a system that will promote fiscal sustainability; (b) improve the quality and cost-effectiveness of the health sector; and, (c) mitigate any possible negative impacts on health care access, especially for vulnerable populations. Implementation of the reforms supported by HSMS SECAL would contribute significantly to expenditure control in the short term, and reductions in the medium term. However, risks include weak expenditure management by health insurance companies and hospitals, and excess hospital capacity. While it is imperative that key legislation is passed, so that..."
+    ],
+    "matched_dataset_rows": [
+      {
+        "project_id": "11500",
+        "project_title": "BJ-PRSC 1",
+        "country": "Benin",
+        "donor": "WB",
+        "sector": "Population Policies/Programmes & Reproductive Health",
+        "rating": 5.0,
+        "eval_year": 2008,
+        "match_score": 36
+      },
+      {
+        "project_id": "20535",
+        "project_title": "UY PRIDPL II / DDO",
+        "country": "Uruguay",
+        "donor": "WB",
+        "sector": "Government & Civil Society-general",
+        "rating": 5.0,
+        "eval_year": 2011,
+        "match_score": 33
+      },
+      {
+        "project_id": "11790",
+        "project_title": "Education Sector Dev. Support Credit II",
+        "country": "Bangladesh",
+        "donor": "WB",
+        "sector": "Secondary Education",
+        "rating": 5.0,
+        "eval_year": 2008,
+        "match_score": 33
+      },
+      {
+        "project_id": "13396",
+        "project_title": "CV-PRSC 4 -DPL",
+        "country": "Cape Verde",
+        "donor": "WB",
+        "sector": "Health, General",
+        "rating": 5.0,
+        "eval_year": 2009,
+        "match_score": 30
+      },
+      {
+        "project_id": "10999",
+        "project_title": "AF Program. Support for Inst. Bldg II",
+        "country": "Afghanistan",
+        "donor": "WB",
+        "sector": "Government & Civil Society-general",
+        "rating": 5.0,
+        "eval_year": 2013,
+        "match_score": 27
+      },
+      {
+        "project_id": "19484",
+        "project_title": "HEALTH REFORM -SECAL",
+        "country": "Slovak Republic",
+        "donor": "WB",
+        "sector": "Health, General",
+        "rating": 5.0,
+        "eval_year": 2008,
+        "match_score": 27
+      }
+    ],
+    "refinement_notes": {
+      "support_status": "exact",
+      "normalized_query_type_from": null,
+      "matching_rule": {
+        "norm_qt": "consistency_check",
+        "groups": [
+          [
+            "governance",
+            "operational",
+            "implementation",
+            "capacity"
+          ],
+          [
+            "weakness",
+            "weaknesses",
+            "barrier",
+            "barriers",
+            "constraint",
+            "constraints",
+            "risk",
+            "risks"
+          ]
+        ],
+        "rating_min": 5.0,
+        "n": 6
+      }
+    }
+  },
+  {
+    "sample_id": "S023",
+    "bucket": "HYBRID",
+    "query_type": "hybrid_reasoning",
+    "retrieval_mode": "hybrid_evidence",
+    "answer_style": "grounded_bullets",
+    "question": "List projects in Ethiopia that explicitly mention implementation barriers together with associated ratings and donors.",
+    "expected_output": {
+      "canonical_answer": [
+        "ET-Dec Serv Del CB (FY03) in Ethiopia (excludes Eritrea) is a WB-funded Government & Civil Society-general project with rating 4.0 and evaluation year 2009; the evidence states: \"ET-Dec Serv Del CB (FY03) The Capacity Building for Decentralized Service Delivery Project seeks to enhance decentralized service delivery performance by initiating long-term public sector capacity building at...\"",
+        "ER ROAD REHABILITATION in Ethiopia (excludes Eritrea) is a WB-funded Action Relating to Debt project with rating 5.0 and evaluation year 2003; the evidence states: \"...OAD REHABILITATION The project objectives are to: (a) rehabilitate and improve sections of the Mille-Assab road; (b) assist the Government in its effort to improve the maintenance capacity on the remainder of the road between Addis Ababa and Mille; and (c) strengthen the capacity of the Ethiopian Roads Authority to better assess potential road problems and p...\"",
+        "EDUC.VI in Ethiopia (excludes Eritrea) is a WB-funded Action Relating to Debt project with rating 4.0 and evaluation year 1995; the evidence states: \"EDUC.VI The Sixth Education Project will support the Government's educational objectives which are designed to alleviate the shortages of trained manpower that are pressing constraints on its ability to implement investment programs necessary to achieve economy-wide growth over the long term, and also to improve the quality and equity of the education...\"",
+        "ET-PRSC 2 DPL (FY05) in Ethiopia (excludes Eritrea) is a WB-funded Education, Level Unspecified project with rating 3.0 and evaluation year 2007; the evidence states: \"...process is sound with a strategy that is appropriate in terms of both growth and poverty reduction impact, grounded in the MDGs, backed by strong country-ownership, and a credible implementation process. Second, the budget process is credible, with continuous efforts underway to improve the predictability of resource flows to sub-national levels responsible...\""
+      ],
+      "answer_format": "concrete_gold_facts_with_metadata_and_exact_evidence_snippets"
+    },
+    "retrieval_expectations": {
+      "must_use_graph_filters": true,
+      "must_use_vector_search": true,
+      "must_retrieve_evidence_nodes": true,
+      "required_filters": {
+        "country": "Ethiopia"
+      }
+    },
+    "expected_risk_types": [
+      "implementation capacity"
+    ],
+    "expected_severity_levels": [
+      "medium",
+      "high"
+    ],
+    "required_risk_concepts": [
+      "implementation capacity"
+    ],
+    "grounding_rules": {
+      "require_exact_evidence": true,
+      "require_grounded_entities": true,
+      "forbid_country_inference": true,
+      "forbid_external_knowledge": true
+    },
+    "expected_entities": {
+      "countries": [
+        "Ethiopia"
+      ]
+    },
+    "forbidden_entities": {
+      "countries": [
+        "Nigeria",
+        "India",
+        "Kenya"
+      ]
+    },
+    "original_query_type": "hybrid_reasoning",
+    "reference_contexts": [
+      "ProjectID=13942 | Project=ET-Dec Serv Del CB (FY03) | Country=Ethiopia (excludes Eritrea) | Donor=WB | Sector=Government & Civil Society-general | Rating=4.0 | EvaluationYear=2009\nEvidence: ET-Dec Serv Del CB (FY03) The Capacity Building for Decentralized Service Delivery Project seeks to enhance decentralized service delivery performance by initiating long-term public sector capacity building at the federal, regional, and local levels. This project consists of three components. 1) This component will complete the Civil Service Reform Program (CSRP) activities and...",
+      "ProjectID=13922 | Project=ER ROAD REHABILITATION | Country=Ethiopia (excludes Eritrea) | Donor=WB | Sector=Action Relating to Debt | Rating=5.0 | EvaluationYear=2003\nEvidence: ER ROAD REHABILITATION The project objectives are to: (a) rehabilitate and improve sections of the Mille-Assab road; (b) assist the Government in its effort to improve the maintenance capacity on the remainder of the road between Addis Ababa and Mille; and (c) strengthen the capacity of the Ethiopian Roads Authority to better assess potential road problems and plan future road maintenance and rehabilitation needs in a timely fashion. The project consists of the following components: (a) road rehabilitation - widening and strengt...",
+      "ProjectID=13908 | Project=EDUC.VI | Country=Ethiopia (excludes Eritrea) | Donor=WB | Sector=Action Relating to Debt | Rating=4.0 | EvaluationYear=1995\nEvidence: EDUC.VI The Sixth Education Project will support the Government's educational objectives which are designed to alleviate the shortages of trained manpower that are pressing constraints on its ability to implement investment programs necessary to achieve economy-wide growth over the long term, and also to improve the quality and equity of the educational system. In this respect, the proposed project will expand the capacity, effectiveness and geographical equity of primary and lower secondary schools, improve the quali...",
+      "ProjectID=13956 | Project=ET-PRSC 2 DPL (FY05) | Country=Ethiopia (excludes Eritrea) | Donor=WB | Sector=Education, Level Unspecified | Rating=3.0 | EvaluationYear=2007\nEvidence: ...encing use of a Programmatic financing instrument such as the Poverty Reduction Support Operations (PRSC) were strong. First, the Poverty Reduction Strategy Paper (PRSP) process is sound with a strategy that is appropriate in terms of both growth and poverty reduction impact, grounded in the MDGs, backed by strong country-ownership, and a credible implementation process. Second, the budget process is credible, with continuous efforts underway to improve the predictability of resource flows to sub-national levels responsible for primary service delivery and reduce the reporting lags on actual expenditures. Third, although decentralization has placed strains on the public financial management..."
+    ],
+    "matched_dataset_rows": [
+      {
+        "project_id": "13942",
+        "project_title": "ET-Dec Serv Del CB (FY03)",
+        "country": "Ethiopia (excludes Eritrea)",
+        "donor": "WB",
+        "sector": "Government & Civil Society-general",
+        "rating": 4.0,
+        "eval_year": 2009,
+        "match_score": 36
+      },
+      {
+        "project_id": "13922",
+        "project_title": "ER ROAD REHABILITATION",
+        "country": "Ethiopia (excludes Eritrea)",
+        "donor": "WB",
+        "sector": "Action Relating to Debt",
+        "rating": 5.0,
+        "eval_year": 2003,
+        "match_score": 15
+      },
+      {
+        "project_id": "13908",
+        "project_title": "EDUC.VI",
+        "country": "Ethiopia (excludes Eritrea)",
+        "donor": "WB",
+        "sector": "Action Relating to Debt",
+        "rating": 4.0,
+        "eval_year": 1995,
+        "match_score": 9
+      },
+      {
+        "project_id": "13956",
+        "project_title": "ET-PRSC 2 DPL (FY05)",
+        "country": "Ethiopia (excludes Eritrea)",
+        "donor": "WB",
+        "sector": "Education, Level Unspecified",
+        "rating": 3.0,
+        "eval_year": 2007,
+        "match_score": 9
+      }
+    ],
+    "refinement_notes": {
+      "support_status": "exact",
+      "normalized_query_type_from": null,
+      "matching_rule": {
+        "norm_qt": "hybrid_reasoning",
+        "filters": {
+          "country": "Ethiopia (excludes Eritrea)"
+        },
+        "groups": [
+          [
+            "implementation",
+            "capacity"
+          ],
+          [
+            "barrier",
+            "barriers",
+            "constraint",
+            "constraints",
+            "delay",
+            "delays",
+            "problem",
+            "problems",
+            "difficulty",
+            "difficulties"
+          ]
+        ],
+        "n": 6
+      }
+    }
+  },
+  {
+    "sample_id": "S024",
+    "bucket": "HYBRID",
+    "query_type": "temporal_analysis",
+    "retrieval_mode": "hybrid_evidence",
+    "answer_style": "grounded_summary",
+    "question": "Extract evaluation years associated with operational failures explicitly mentioned in Transport & Storage projects.",
+    "expected_output": {
+      "canonical_answer": [
+        "PORT in Sudan is a WB-funded Transport & Storage project with rating 5.0 and evaluation year 1985; the evidence states: \"PORT The proposed project is a major step in the modernization and improvement of Port Sudan to increase its physical capacity, operational productivity and management capability, to relieve congestion and increase throughput. It includes mechanization of cargo handling and movement, improvement o...\"",
+        "HIGHWAYS II in Uruguay is a WB-funded Transport & Storage project with rating 5.0 and evaluation year 1993; the evidence states: \"...the links from neighboring Brazil to Montevideo, Uruguay's capital and major port, and setting in motion an institutional effort to strenghthen long-term programming and executing capacity of road rehabilitation and reconstruction as well as of transport planning and coordination. The procurement phase of the project presents no special risks. Past experienc...\"",
+        "PORTS in Uruguay is a WB-funded Transport & Storage project with rating 5.0 and evaluation year 1990; the evidence states: \"...rts and the producers of exports in Uruguay. The project would improve Uruguay's position in foreign trade and potentially contribute to the country's economic recovery. There are risks inherent in ANP's inexperience with the implementation of a large size port development program, which may result in delays and cost overruns; furthermore, the expected benef...\"",
+        "BANGKOK TRAFFIC in Thailand is a WB-funded Transport & Storage project with rating 5.0 and evaluation year 1987; the evidence states: \"...ol hours; (b) strengthening of urban traffic management through provision of technical assistance, training and traffic monitoring equipment; (c) low-cost measures to increase the capacity of the urban road network, such as traffic signalling improvements, construction of selected road flyovers and road links, street widening, junction improvements and impro...\"",
+        "BIHAR RURAL ROADS in India is a WB-funded Transport & Storage project with rating 2.0 and evaluation year 1991; the evidence states: \"...Bihar, and the improvement of routine and periodic road maintenance, which would permit all-weather transport between farms and markets and facilitate rural development. Potential risks include the early deterioration of project roads as a result of flooding and inadequate maintenance, and a delay in the realization of agricultural benefits. These risks woul...\"",
+        "Emergency Community Empowerment Project in Afghanistan is a WB-funded Transport & Storage project with rating 5.0 and evaluation year 2005; the evidence states: \"...be provided to monitor the program, manage financial flows, record-keeping and audits, and, to carry out evaluation, institutional, impact, and follow-up studies. Needless to say, implementation difficulties due to conditions in the country are risks, that include security problems, lack of legal and regulatory systems, and, a weak and distorted market for s...\""
+      ],
+      "answer_format": "concrete_gold_facts_with_metadata_and_exact_evidence_snippets"
+    },
+    "retrieval_expectations": {
+      "must_use_graph_filters": true,
+      "must_use_vector_search": true,
+      "must_use_temporal_metadata": true,
+      "must_retrieve_evidence_nodes": true,
+      "required_filters": {
+        "sector": "Transport & Storage"
+      }
+    },
+    "expected_risk_types": [
+      "implementation capacity"
+    ],
+    "expected_severity_levels": [
+      "medium",
+      "high"
+    ],
+    "required_risk_concepts": [
+      "implementation capacity"
+    ],
+    "grounding_rules": {
+      "require_exact_evidence": true,
+      "forbid_external_knowledge": true,
+      "forbid_year_inference": true,
+      "forbid_generalization": true
+    },
+    "expected_entities": {
+      "metadata_fields": [
+        "eval_year"
+      ]
+    },
+    "original_query_type": "temporal_risk_analysis",
+    "reference_contexts": [
+      "ProjectID=19078 | Project=PORT | Country=Sudan | Donor=WB | Sector=Transport & Storage | Rating=5.0 | EvaluationYear=1985\nEvidence: PORT The proposed project is a major step in the modernization and improvement of Port Sudan to increase its physical capacity, operational productivity and management capability, to relieve congestion and increase throughput. It includes mechanization of cargo handling and movement, improvement of layout and working surface, improvement of bulk, container and roll on/roll off facilities and management assistance and training. It is designed to expand the capacity...",
+      "ProjectID=20487 | Project=HIGHWAYS II | Country=Uruguay | Donor=WB | Sector=Transport & Storage | Rating=5.0 | EvaluationYear=1993\nEvidence: ...gram, and technical assistance to strenghthen transport planning. The project has the dual objective of improving the integration of the northern area of the country and the links from neighboring Brazil to Montevideo, Uruguay's capital and major port, and setting in motion an institutional effort to strenghthen long-term programming and executing capacity of road rehabilitation and reconstruction as well as of transport planning and coordination. The procurement phase of the project presents no special risks. Past experience with similar projects in Uruguay shows that delays in project implementation of one or two years were common, mainly because of inadequate project management. To help o...",
+      "ProjectID=20490 | Project=PORTS | Country=Uruguay | Donor=WB | Sector=Transport & Storage | Rating=5.0 | EvaluationYear=1990\nEvidence: ...ship servicing and waiting times for ocean carriers. The net effect of these improvements would be reductions in transport costs to users: primarily to consumers of imports and the producers of exports in Uruguay. The project would improve Uruguay's position in foreign trade and potentially contribute to the country's economic recovery. There are risks inherent in ANP's inexperience with the implementation of a large size port development program, which may result in delays and cost overruns; furthermore, the expected benefits may not be derived from the project if operational changes do not occur as new equipment is introduced. The proposed project consists of: (i) acquisition of equipment...",
+      "ProjectID=19663 | Project=BANGKOK TRAFFIC | Country=Thailand | Donor=WB | Sector=Transport & Storage | Rating=5.0 | EvaluationYear=1987\nEvidence: ...he project would consist of: (a) specific policies to discourage the use of low occupancy vehicles including pricing, parking controls, and staggering of working and school hours; (b) strengthening of urban traffic management through provision of technical assistance, training and traffic monitoring equipment; (c) low-cost measures to increase the capacity of the urban road network, such as traffic signalling improvements, construction of selected road flyovers and road links, street widening, junction improvements and improved road signing, and (d) improvement of the management and operation of public transport through technical assistance and training. The project entails risks, principall...",
+      "ProjectID=15222 | Project=BIHAR RURAL ROADS | Country=India | Donor=WB | Sector=Transport & Storage | Rating=2.0 | EvaluationYear=1991\nEvidence: BIHAR RURAL ROADS The project would provide for the construction, improvement or strengthening of about 700 km of rural roads in Bihar, and the improvement of routine and periodic road maintenance, which would permit all-weather transport between farms and markets and facilitate rural development. Potential risks include the early deterioration of project roads as a result of flooding and inadequate maintenance, and a delay in the realization of agricultural benefits. These risks would be minimized by the implementation of improved construction and maintenance standards and by ensuring that road construction and improvement works are carried out only...",
+      "ProjectID=10979 | Project=Emergency Community Empowerment Project | Country=Afghanistan | Donor=WB | Sector=Transport & Storage | Rating=5.0 | EvaluationYear=2005\nEvidence: ...rants; rehabilitation of provincial and district roads, and irrigation infrastructure; block grants to villages and neighborhoods; and, vehicles provision. Services will be provided to monitor the program, manage financial flows, record-keeping and audits, and, to carry out evaluation, institutional, impact, and follow-up studies. Needless to say, implementation difficulties due to conditions in the country are risks, that include security problems, lack of legal and regulatory systems, and, a weak and distorted market for skilled labor. However, project benefits - beyond labor opportunities - will far outnumber those risks. The Emergency Community Empowerment and Public Works Project aims a..."
+    ],
+    "matched_dataset_rows": [
+      {
+        "project_id": "19078",
+        "project_title": "PORT",
+        "country": "Sudan",
+        "donor": "WB",
+        "sector": "Transport & Storage",
+        "rating": 5.0,
+        "eval_year": 1985,
+        "match_score": 24
+      },
+      {
+        "project_id": "20487",
+        "project_title": "HIGHWAYS II",
+        "country": "Uruguay",
+        "donor": "WB",
+        "sector": "Transport & Storage",
+        "rating": 5.0,
+        "eval_year": 1993,
+        "match_score": 18
+      },
+      {
+        "project_id": "20490",
+        "project_title": "PORTS",
+        "country": "Uruguay",
+        "donor": "WB",
+        "sector": "Transport & Storage",
+        "rating": 5.0,
+        "eval_year": 1990,
+        "match_score": 18
+      },
+      {
+        "project_id": "19663",
+        "project_title": "BANGKOK TRAFFIC",
+        "country": "Thailand",
+        "donor": "WB",
+        "sector": "Transport & Storage",
+        "rating": 5.0,
+        "eval_year": 1987,
+        "match_score": 18
+      },
+      {
+        "project_id": "15222",
+        "project_title": "BIHAR RURAL ROADS",
+        "country": "India",
+        "donor": "WB",
+        "sector": "Transport & Storage",
+        "rating": 2.0,
+        "eval_year": 1991,
+        "match_score": 18
+      },
+      {
+        "project_id": "10979",
+        "project_title": "Emergency Community Empowerment Project",
+        "country": "Afghanistan",
+        "donor": "WB",
+        "sector": "Transport & Storage",
+        "rating": 5.0,
+        "eval_year": 2005,
+        "match_score": 15
+      }
+    ],
+    "refinement_notes": {
+      "support_status": "exact",
+      "normalized_query_type_from": "temporal_risk_analysis",
+      "matching_rule": {
+        "norm_qt": "temporal_analysis",
+        "filters": {
+          "sector": "Transport & Storage"
+        },
+        "groups": [
+          [
+            "operational",
+            "implementation",
+            "capacity"
+          ],
+          [
+            "failure",
+            "failures",
+            "risk",
+            "risks",
+            "delay",
+            "delays",
+            "constraint",
+            "constraints",
+            "barrier",
+            "barriers"
+          ]
+        ],
+        "n": 6
+      }
+    }
+  },
+  {
+    "sample_id": "S025",
+    "bucket": "HYBRID",
+    "query_type": "summary",
+    "retrieval_mode": "hybrid_evidence",
+    "answer_style": "grounded_summary",
+    "question": "Summarize sustainability and participation lessons explicitly mentioned in WORLD BANK funded projects.",
+    "expected_output": {
+      "canonical_answer": [
+        "COMM DEVT FUND 2 in Kosovo is a WB-funded Other Social Infrastructure & Services project with rating 4.0 and evaluation year 2008; the evidence states: \"COMM DEVT FUND 2 The objectives of the proposed Community Development Fund II Project will be to: (i) Improve the quality, access, and availability of community infrastructure and services in poor and conflict-affected communiti...\"",
+        "COMMUNITY WATER II in Ghana is a WB-funded Action Relating to Debt project with rating 6.0 and evaluation year 2006; the evidence states: \"COMMUNITY WATER II The Adaptable Program Loan (APL) supports the Government of Ghana in extending sustainable water and sanitation facilities to 85 percent of the rural population...\"",
+        "AJK Community Infrastructure & Services in Pakistan is a WB-funded Basic Health project with rating 4.0 and evaluation year 2011; the evidence states: \"AJK Community Infrastructure & Services The objective of the Azad Jammu and Kashmir (AJK) Community Infrastructure and Services Project is to improve the well-being of unserved and und...\"",
+        "NAT RES MGMT in Armenia is a WB-funded Agriculture project with rating 4.0 and evaluation year 2010; the evidence states: \"NAT RES MGMT The development objective of the Natural Resources Management and Poverty Reduction Project for Armenia is to adopt sustainable natural resource management practices and to alleviate rural poverty in mountainous areas where degradation is now reaching a critical point. The project will help aver...\"",
+        "Community Reintegration (CRDP) in Rwanda is a WB-funded Action Relating to Debt project with rating 4.0 and evaluation year 2004; the evidence states: \"Community Reintegration (CRDP) The Community Reintegration and Development Project seeks to a) assist returnees and other vulnerable groups through a process of community-based rei...\"",
+        "COM WRKS 2 in Albania is a WB-funded Transport & Storage project with rating 4.0 and evaluation year 2012; the evidence states: \"COM WRKS 2 The objective of the Second Community Works Project (CWP Il) for Albania is to alleviate local bottlenecks hindering development (including infrastructure and services) through processes of participatory loca...\""
+      ],
+      "answer_format": "concrete_gold_facts_with_metadata_and_exact_evidence_snippets"
+    },
+    "retrieval_expectations": {
+      "must_use_graph_filters": true,
+      "must_use_vector_search": true,
+      "must_retrieve_evidence_nodes": true,
+      "required_filters": {
+        "donor": [
+          "WORLD BANK"
+        ]
+      }
+    },
+    "expected_risk_types": [
+      "stakeholder coordination",
+      "environmental exposure"
+    ],
+    "expected_severity_levels": [
+      "low",
+      "medium"
+    ],
+    "required_risk_concepts": [
+      "stakeholder coordination",
+      "environmental exposure"
+    ],
+    "grounding_rules": {
+      "require_exact_evidence": true,
+      "require_grounded_entities": true,
+      "forbid_external_knowledge": true
+    },
+    "expected_entities": {
+      "donors": [
+        "WORLD BANK"
+      ]
+    },
+    "forbidden_entities": {
+      "donors": [
+        "ADB",
+        "UNDP"
+      ]
+    },
+    "original_query_type": "risk_summary",
+    "reference_contexts": [
+      "ProjectID=20747 | Project=COMM DEVT FUND 2 | Country=Kosovo | Donor=WB | Sector=Other Social Infrastructure & Services | Rating=4.0 | EvaluationYear=2008\nEvidence: COMM DEVT FUND 2 The objectives of the proposed Community Development Fund II Project will be to: (i) Improve the quality, access, and availability of community infrastructure and services in poor and conflict-affected communities, and for the most vulnerable groups, including returnees; and (ii) Promote institutional capacity building at the community and municipal levels so as to improve the q...",
+      "ProjectID=14165 | Project=COMMUNITY WATER II | Country=Ghana | Donor=WB | Sector=Action Relating to Debt | Rating=6.0 | EvaluationYear=2006\nEvidence: COMMUNITY WATER II The Adaptable Program Loan (APL) supports the Government of Ghana in extending sustainable water and sanitation facilities to 85 percent of the rural population by the year 2009 and in establishing a sustainable operations and maintenance system in rural communities and small towns. The Second Community Water and Sanitation Proje...",
+      "ProjectID=18237 | Project=AJK Community Infrastructure & Services | Country=Pakistan | Donor=WB | Sector=Basic Health | Rating=4.0 | EvaluationYear=2011\nEvidence: AJK Community Infrastructure & Services The objective of the Azad Jammu and Kashmir (AJK) Community Infrastructure and Services Project is to improve the well-being of unserved and underserved low income communities in Pakistan through the delivery of cost effective and sustainable community development schemes, and basic infrastructure and services, u...",
+      "ProjectID=11301 | Project=NAT RES MGMT | Country=Armenia | Donor=WB | Sector=Agriculture | Rating=4.0 | EvaluationYear=2010\nEvidence: NAT RES MGMT The development objective of the Natural Resources Management and Poverty Reduction Project for Armenia is to adopt sustainable natural resource management practices and to alleviate rural poverty in mountainous areas where degradation is now reaching a critical point. The project will help avert further deterioration of natural resources (soil, water, forest, fishery, and biodiversity) and stabilize incomes in the local communities. There are three project comp...",
+      "ProjectID=19021 | Project=Community Reintegration (CRDP) | Country=Rwanda | Donor=WB | Sector=Action Relating to Debt | Rating=4.0 | EvaluationYear=2004\nEvidence: Community Reintegration (CRDP) The Community Reintegration and Development Project seeks to a) assist returnees and other vulnerable groups through a process of community-based reintegration and development; and b) strengthen the capacity of local communities and the administration at the communal and national levels for the implementation of devel...",
+      "ProjectID=11103 | Project=COM WRKS 2 | Country=Albania | Donor=WB | Sector=Transport & Storage | Rating=4.0 | EvaluationYear=2012\nEvidence: COM WRKS 2 The objective of the Second Community Works Project (CWP Il) for Albania is to alleviate local bottlenecks hindering development (including infrastructure and services) through processes of participatory local development as a result of (a) improving access to quality social and economic infrastructure and social services through sustainable micro-projects, and (b) promoting..."
+    ],
+    "matched_dataset_rows": [
+      {
+        "project_id": "20747",
+        "project_title": "COMM DEVT FUND 2",
+        "country": "Kosovo",
+        "donor": "WB",
+        "sector": "Other Social Infrastructure & Services",
+        "rating": 4.0,
+        "eval_year": 2008,
+        "match_score": 51
+      },
+      {
+        "project_id": "14165",
+        "project_title": "COMMUNITY WATER II",
+        "country": "Ghana",
+        "donor": "WB",
+        "sector": "Action Relating to Debt",
+        "rating": 6.0,
+        "eval_year": 2006,
+        "match_score": 32
+      },
+      {
+        "project_id": "18237",
+        "project_title": "AJK Community Infrastructure & Services",
+        "country": "Pakistan",
+        "donor": "WB",
+        "sector": "Basic Health",
+        "rating": 4.0,
+        "eval_year": 2011,
+        "match_score": 29
+      },
+      {
+        "project_id": "11301",
+        "project_title": "NAT RES MGMT",
+        "country": "Armenia",
+        "donor": "WB",
+        "sector": "Agriculture",
+        "rating": 4.0,
+        "eval_year": 2010,
+        "match_score": 27
+      },
+      {
+        "project_id": "19021",
+        "project_title": "Community Reintegration (CRDP)",
+        "country": "Rwanda",
+        "donor": "WB",
+        "sector": "Action Relating to Debt",
+        "rating": 4.0,
+        "eval_year": 2004,
+        "match_score": 26
+      },
+      {
+        "project_id": "11103",
+        "project_title": "COM WRKS 2",
+        "country": "Albania",
+        "donor": "WB",
+        "sector": "Transport & Storage",
+        "rating": 4.0,
+        "eval_year": 2012,
+        "match_score": 24
+      }
+    ],
+    "refinement_notes": {
+      "support_status": "exact",
+      "normalized_query_type_from": "risk_summary",
+      "matching_rule": {
+        "norm_qt": "summary",
+        "filters": {
+          "donor": "WB"
+        },
+        "groups": [
+          [
+            "sustainability",
+            "sustainable"
+          ],
+          [
+            "participation",
+            "participatory",
+            "stakeholder",
+            "community"
+          ]
+        ],
+        "n": 6
+      }
+    }
+  },
+  {
+    "sample_id": "S028",
+    "bucket": "HYBRID",
+    "query_type": "risk_synthesis",
+    "retrieval_mode": "hybrid_evidence",
+    "answer_style": "grounded_summary",
+    "question": "Summarize environmental degradation and pollution risks explicitly mentioned in infrastructure projects funded by WORLD BANK.",
+    "expected_output": {
+        "canonical_answer": [
+        "ENVIRONMENTAL ACTION 1 PROJECT in Sri Lanka is a WB-funded Other Social Infrastructure & Services project with rating 5.0 and evaluation year 2004; the evidence explicitly describes environmental degradation and remedial measures intended to reverse that degradation.",
+        "LIAONING URB INFRA P in China is a WB-funded Transport & Storage project with rating 5.0 and evaluation year 1999; the evidence explicitly identifies water pollution and measures for water pollution abatement.",
+        "SIAULIAI ENVIRONMENT in Lithuania is a WB-funded Water Supply & Sanitation project with rating 4.0 and evaluation year 2003; the evidence explicitly identifies pollution sources and pollutant loads affecting the Upper Lielupe River Basin."
+        ],
+        "answer_format": "concrete_gold_facts_with_metadata_and_exact_evidence_snippets"
+    },
+    "retrieval_expectations": {
+        "must_use_graph_filters": true,
+        "must_use_vector_search": true,
+        "must_retrieve_evidence_nodes": true,
+        "required_filters": {
+        "donor": [
+            "WORLD BANK"
+        ]
+        }
+    },
+    "expected_risk_types": [
+        "environmental exposure"
+    ],
+    "expected_severity_levels": [
+        "medium",
+        "high"
+    ],
+    "required_risk_concepts": [
+        "environmental degradation",
+        "pollution"
+    ],
+    "grounding_rules": {
+        "require_exact_evidence": true,
+        "require_grounded_entities": true,
+        "forbid_external_knowledge": true
+    },
+    "expected_entities": {
+        "donors": [
+        "WORLD BANK"
+        ]
+    },
+    "forbidden_entities": {
+        "donors": [
+        "UNDP",
+        "ADB"
+        ]
+    },
+    "original_query_type": "risk_synthesis",
+    "reference_contexts": [
+        "ProjectID=16409 | Project=ENVIRONMENTAL ACTION 1 PROJECT | Country=Sri Lanka | Donor=WB | Sector=Other Social Infrastructure & Services | Rating=5.0 | EvaluationYear=2004\nEvidence: ENVIRONMENTAL ACTION 1 PROJECT The primary objective of the Environmental Action 1 Project is to help the Sri Lankan government strengthen its institutional and policy framework for environmental management within which the International Development Association and other donors will provide assistance. In particular, the project will support ongoing efforts to integrate environmental considerations in the overall development planning process and help the government take immediate remedial measures to reverse the trend of environmental degradation through pilot programs involving participatory approaches to environmental management.",
+        "ProjectID=12676 | Project=LIAONING URB INFRA P | Country=China | Donor=WB | Sector=Transport & Storage | Rating=5.0 | EvaluationYear=1999\nEvidence: LIAONING URB INFRA P The project has the broad objectives of improving the utilization and management of water resources and urban transport services in Liaoning Province, an important industrial base in China. The specific objectives are to: (a) improve water supply conditions; (b) improve traffic and public transport conditions; and (c) improve measures for water pollution abatement. A water pollution control component will provide technical assistance for a study of industrial pollution control.",
+        "ProjectID=16491 | Project=SIAULIAI ENVIRONMENT | Country=Lithuania | Donor=WB | Sector=Water Supply & Sanitation | Rating=4.0 | EvaluationYear=2003\nEvidence: SIAULIAI ENVIRONMENT The overall purpose of the Siauliai Environment Project is to promote regional environmental cooperation, address pollution sources in the Upper Lielupe River Basin and promote its environmentally sustainable management and development. The project's objectives include reduction of various pollutant loads from the Siauliai area into the Upper Lielupe River Basin, thus decreasing transboundary pollution into the river and the Gulf of Riga."
+    ],
+    "matched_dataset_rows": [
+        {
+        "project_id": "16409",
+        "project_title": "ENVIRONMENTAL ACTION 1 PROJECT",
+        "country": "Sri Lanka",
+        "donor": "WB",
+        "sector": "Other Social Infrastructure & Services",
+        "rating": 5.0,
+        "eval_year": 2004,
+        "match_score": 101
+        },
+        {
+        "project_id": "12676",
+        "project_title": "LIAONING URB INFRA P",
+        "country": "China",
+        "donor": "WB",
+        "sector": "Transport & Storage",
+        "rating": 5.0,
+        "eval_year": 1999,
+        "match_score": 79
+        },
+        {
+        "project_id": "16491",
+        "project_title": "SIAULIAI ENVIRONMENT",
+        "country": "Lithuania",
+        "donor": "WB",
+        "sector": "Water Supply & Sanitation",
+        "rating": 4.0,
+        "eval_year": 2003,
+        "match_score": 75
+        }
+    ],
+    "refinement_notes": {
+        "support_status": "exact",
+        "normalized_query_type_from": null,
+        "matching_rule": {
+        "norm_qt": "risk_synthesis",
+        "filters": {
+            "donor": "WB"
+        },
+        "groups": [
+            [
+            "environmental",
+            "environment",
+            "pollution",
+            "degradation"
+            ],
+            [
+            "infrastructure",
+            "road",
+            "transport",
+            "water",
+            "energy",
+            "power"
+            ]
+        ],
+        "n": 3
+        }
+    }
+  },
+  {
+    "sample_id": "S033",
+    "bucket": "HYBRID",
+    "query_type": "hybrid_reasoning",
+    "retrieval_mode": "hybrid_evidence",
+    "answer_style": "grounded_bullets",
+    "question": "List projects in Kenya that explicitly mention procurement delays together with ratings and associated donors.",
+    "expected_output": {
+      "canonical_answer": [
+        "KE-Arid Lands Res Mgmt Prj (FY96) in Kenya is a WB-funded Basic Health project with rating 5.0 and evaluation year 2005; the evidence states: \"...nitoring), mitigation (drought contingency planning and rapid reaction) and recovery (continued drought relief activities); 2) marketing and infrastructure, which will address the bottlenecks that impede livestock market linkages between the ALs and the rest of the national economy; and 3) economy development, which will be instrumental in assisting line min...\"",
+        "EDUCATION V in Kenya is a WB-funded Education, Level Unspecified project with rating 5.0 and evaluation year 1992; the evidence states: \"...id a shortage of qualified teaching staff for the project institutions (through inclusion in the project of necessary specialist services and fellowships), minimize implementation delays (through strengthening the Project Implementation Unit, PIU), and ensure appropriate coordination between the PIU and the ministries involved in the project. The proposed pr...\"",
+        "KE-Free Primary Edu Supt (FY03) in Kenya is a WB-funded Basic Education project with rating 5.0 and evaluation year 2010; the evidence states: \"...ponents to the project: 1) The bulk of project funds would be used for the scaling-up of the recently evaluated Government/DFID textbook program, using school grants, the existing procurement system (which is considered to be competitive), and the existing financial management system (though with additional training of school staff and local community repres...\"",
+        "KE Emergency energy credit in Kenya is a WB-funded Energy project with rating 5.0 and evaluation year 2002; the evidence states: \"...ct financing, which is to be derived from the collection from final consumers; possible coordination problems between the power company, and independent power producers, which may delay timely power connections; and, possible misappropriation of funds. However, well established management practices may well reduce those risks. The Emergency Power Supply Proj...\"",
+        "GEOTHERMAL DEVELOPME in Kenya is a WB-funded Energy project with rating 5.0 and evaluation year 1997; the evidence states: \"...major geothermal program. The project is composed of two components. The first, a geothermal component, which consists of : (i) drilling supplies and materials for 32 wells; (ii) procurement of a drilling rig rated for 2800 meters; (iii) drilling infrastructure and geothermal scientific equipment; and (iv) 36 man-months of technical assistance and an engine...\"",
+        "KE-Decentr Reprod Hlth & HIV/AIDS (FY01) in Kenya is a WB-funded Population Policies/Programmes & Reproductive Health project with rating 2.0 and evaluation year 2008; the evidence states: \"...adolescent, and women; and, 3) address reproductive health, on such issues as family planning, safe motherhood, child survival, and sexually transmitted infections. Training, and procurement of drugs, and equipment will be financed. The Decentralized Reproductive Health and HIV/AIDS Project will improve mother, and child health through integral delivery ser...\""
+      ],
+      "answer_format": "concrete_gold_facts_with_metadata_and_exact_evidence_snippets"
+    },
+    "retrieval_expectations": {
+      "must_use_graph_filters": true,
+      "must_use_vector_search": true,
+      "must_retrieve_evidence_nodes": true,
+      "required_filters": {
+        "country": "Kenya"
+      }
+    },
+    "expected_risk_types": [
+      "procurement bottlenecks",
+      "implementation capacity"
+    ],
+    "expected_severity_levels": [
+      "medium",
+      "high"
+    ],
+    "required_risk_concepts": [
+      "procurement bottlenecks",
+      "delay",
+      "implementation capacity"
+    ],
+    "grounding_rules": {
+      "require_exact_evidence": true,
+      "require_grounded_entities": true,
+      "forbid_country_inference": true,
+      "forbid_external_knowledge": true
+    },
+    "expected_entities": {
+      "countries": [
+        "Kenya"
+      ]
+    },
+    "forbidden_entities": {
+      "countries": [
+        "Nigeria",
+        "India",
+        "Pakistan"
+      ]
+    },
+    "original_query_type": "hybrid_reasoning",
+    "reference_contexts": [
+      "ProjectID=15926 | Project=KE-Arid Lands Res Mgmt Prj (FY96) | Country=Kenya | Donor=WB | Sector=Basic Health | Rating=5.0 | EvaluationYear=2005\nEvidence: ...ic health services, water supply and other social services. The project will have the following components: 1) drought management, which includes preparedness (drought monitoring), mitigation (drought contingency planning and rapid reaction) and recovery (continued drought relief activities); 2) marketing and infrastructure, which will address the bottlenecks that impede livestock market linkages between the ALs and the rest of the national economy; and 3) economy development, which will be instrumental in assisting line ministries and collaborating agencies to adapt their organization and delivery systems to the specific conditions of the ALs. The objectives of the Arid Lands Project are to...",
+      "ProjectID=15875 | Project=EDUCATION V | Country=Kenya | Donor=WB | Sector=Education, Level Unspecified | Rating=5.0 | EvaluationYear=1992\nEvidence: ...eds. No major risks are envisaged. However, certain lessons learned from past experience are addressed in the proposed project. The project design is expected to help avoid a shortage of qualified teaching staff for the project institutions (through inclusion in the project of necessary specialist services and fellowships), minimize implementation delays (through strengthening the Project Implementation Unit, PIU), and ensure appropriate coordination between the PIU and the ministries involved in the project. The proposed project would, over a five year period, assist Kenya in the training of primary and secondary schools' management staff, and of the middle- and higher-level technical manpo...",
+      "ProjectID=15942 | Project=KE-Free Primary Edu Supt (FY03) | Country=Kenya | Donor=WB | Sector=Basic Education | Rating=5.0 | EvaluationYear=2010\nEvidence: ...move towards the Millennium Development Goal of having all children throughout Kenya able to complete a full course of primary schooling by Year 2015. There are three components to the project: 1) The bulk of project funds would be used for the scaling-up of the recently evaluated Government/DFID textbook program, using school grants, the existing procurement system (which is considered to be competitive), and the existing financial management system (though with additional training of school staff and local community representatives). 2) The proposed capacity building component would have four sub-components: (i) school-based teacher development and support; (ii) school accounting system; (...",
+      "ProjectID=15938 | Project=KE Emergency energy credit | Country=Kenya | Donor=WB | Sector=Energy | Rating=5.0 | EvaluationYear=2002\nEvidence: ...system, as agreed under the Interim Poverty Reduction Strategy Paper. Nonetheless, risks include the potential of unrealized net revenues from the domestic share of project financing, which is to be derived from the collection from final consumers; possible coordination problems between the power company, and independent power producers, which may delay timely power connections; and, possible misappropriation of funds. However, well established management practices may well reduce those risks. The Emergency Power Supply Project in Kenya, will support the Government in implementing its emergency measures, addressing the ongoing power supply crisis, currently hindering economic growth, and del...",
+      "ProjectID=15903 | Project=GEOTHERMAL DEVELOPME | Country=Kenya | Donor=WB | Sector=Energy | Rating=5.0 | EvaluationYear=1997\nEvidence: ...Development and Energy Pre-Investment Project is to assist Kenya in preparing the necessary expansion of its generating capacity, and in particular the mobilization for a major geothermal program. The project is composed of two components. The first, a geothermal component, which consists of : (i) drilling supplies and materials for 32 wells; (ii) procurement of a drilling rig rated for 2800 meters; (iii) drilling infrastructure and geothermal scientific equipment; and (iv) 36 man-months of technical assistance and an engineering study. The second component is energy preinvestment, which consists of : (i) a feasibility study of hydro resources of the Miriu-Sondu basin, and an engineering rep...",
+      "ProjectID=15939 | Project=KE-Decentr Reprod Hlth & HIV/AIDS (FY01) | Country=Kenya | Donor=WB | Sector=Population Policies/Programmes & Reproductive Health | Rating=2.0 | EvaluationYear=2008\nEvidence: ...f the HIV/AIDS epidemic, to also include preventive medicine, based on behavior interventions, contraceptive uses, blood testing, etc, with special attention to the poor, adolescent, and women; and, 3) address reproductive health, on such issues as family planning, safe motherhood, child survival, and sexually transmitted infections. Training, and procurement of drugs, and equipment will be financed. The Decentralized Reproductive Health and HIV/AIDS Project will improve mother, and child health through integral delivery services in reproductive health, child survival, and HIV/AIDS care, and, slow the increased HIV ratio, by decentralizing management delivery services to, and within district..."
+    ],
+    "matched_dataset_rows": [
+      {
+        "project_id": "15926",
+        "project_title": "KE-Arid Lands Res Mgmt Prj (FY96)",
+        "country": "Kenya",
+        "donor": "WB",
+        "sector": "Basic Health",
+        "rating": 5.0,
+        "eval_year": 2005,
+        "match_score": 6
+      },
+      {
+        "project_id": "15875",
+        "project_title": "EDUCATION V",
+        "country": "Kenya",
+        "donor": "WB",
+        "sector": "Education, Level Unspecified",
+        "rating": 5.0,
+        "eval_year": 1992,
+        "match_score": 6
+      },
+      {
+        "project_id": "15942",
+        "project_title": "KE-Free Primary Edu Supt (FY03)",
+        "country": "Kenya",
+        "donor": "WB",
+        "sector": "Basic Education",
+        "rating": 5.0,
+        "eval_year": 2010,
+        "match_score": 3
+      },
+      {
+        "project_id": "15938",
+        "project_title": "KE Emergency energy credit",
+        "country": "Kenya",
+        "donor": "WB",
+        "sector": "Energy",
+        "rating": 5.0,
+        "eval_year": 2002,
+        "match_score": 3
+      },
+      {
+        "project_id": "15903",
+        "project_title": "GEOTHERMAL DEVELOPME",
+        "country": "Kenya",
+        "donor": "WB",
+        "sector": "Energy",
+        "rating": 5.0,
+        "eval_year": 1997,
+        "match_score": 3
+      },
+      {
+        "project_id": "15939",
+        "project_title": "KE-Decentr Reprod Hlth & HIV/AIDS (FY01)",
+        "country": "Kenya",
+        "donor": "WB",
+        "sector": "Population Policies/Programmes & Reproductive Health",
+        "rating": 2.0,
+        "eval_year": 2008,
+        "match_score": 3
+      }
+    ],
+    "refinement_notes": {
+      "support_status": "exact",
+      "normalized_query_type_from": null,
+      "matching_rule": {
+        "norm_qt": "hybrid_reasoning",
+        "filters": {
+          "country": "Kenya"
+        },
+        "groups": [
+          [
+            "procurement"
+          ],
+          [
+            "delay",
+            "delays",
+            "bottleneck",
+            "bottlenecks"
+          ]
+        ],
+        "n": 6
+      }
+    }
+  },
+  {
+        "sample_id": "S034",
+        "bucket": "HYBRID",
+        "query_type": "temporal_analysis",
+        "retrieval_mode": "hybrid_evidence",
+        "answer_style": "grounded_summary",
+        "question": "Extract evaluation years associated with governance risks explicitly mentioned in WORLD BANK funded projects.",
+
+        "expected_output": {
+            "canonical_answer": [
+            "BF PRSC 2 in Burkina Faso is a WB-funded Basic Education project with rating 4.0 and evaluation year 2009; the evidence explicitly identifies fiduciary and institutional issues as major risks and also mentions fiduciary risks regarding the use of public funds.",
+
+            "UG-PRSC II in Uganda is a WB-funded Health, General project with rating 4.0 and evaluation year 2009; the evidence explicitly states that risks under the reform program include institutional and human capacity weaknesses, corruption, and fiduciary risks.",
+
+            "Vietnam - PRSC IV in Vietnam is a WB-funded Agriculture project with rating 5.0 and evaluation year 2007; the evidence states that risks remain around anti-corruption policy and that limited transparency and accountability remain a matter of concern.",
+
+            "Vietnam PRSC III in Vietnam is a WB-funded Agriculture project with rating 5.0 and evaluation year 2005; the evidence explicitly states that risks include governance practices and a fiduciary risk associated with inadequate progress on budget transparency.",
+
+            "Transition Support Program II in East Timor is a WB-funded Other Social Infrastructure & Services project with rating 3.0 and evaluation year 2007; the evidence explicitly states that risks remain from capacity constraints, corruption, and related institutional weaknesses.",
+
+            "PSAL in Latvia is a WB-funded General Budget Support project with rating 5.0 and evaluation year 2001; the evidence explicitly discusses risks and opportunities for corruption in Government and the Judiciary."
+            ],
+
+            "answer_format": "concrete_gold_facts_with_metadata_and_exact_evidence_snippets"
+        },
+
+        "retrieval_expectations": {
+            "must_use_graph_filters": true,
+            "must_use_vector_search": true,
+            "must_use_temporal_metadata": true,
+            "must_retrieve_evidence_nodes": true,
+            "required_filters": {
+            "donor": [
+                "WORLD BANK"
+            ]
+            }
+        },
+
+        "expected_risk_types": [
+            "governance weaknesses",
+            "fiduciary management",
+            "corruption"
+        ],
+
+        "expected_severity_levels": [
+            "medium",
+            "high"
+        ],
+
+        "required_risk_concepts": [
+            "governance",
+            "fiduciary",
+            "corruption",
+            "risk"
+        ],
+
+        "grounding_rules": {
+            "require_exact_evidence": true,
+            "forbid_external_knowledge": true,
+            "forbid_year_inference": true,
+            "forbid_generalization": true
+        },
+
+        "expected_entities": {
+            "metadata_fields": [
+            "eval_year"
+            ]
+        },
+
+        "original_query_type": "temporal_risk_analysis",
+
+        "reference_contexts": [
+            "ProjectID=11580 | Project=BF PRSC 2 | Country=Burkina Faso | Donor=WB | Sector=Basic Education | Rating=4.0 | EvaluationYear=2009\nEvidence: The project is designed to help the Government achieve better outcomes in public resource management by strengthening program budgets, improving service delivery, and strengthening the fiduciary framework to promote accountability and transparency in the use of public funds. Nonetheless, the main risks to this operation, and its reform program, come from political instability, vested interests, and fiduciary and institutional issues. However, to minimize those risks, reforms are being implemented in a sensitive context, and notwithstanding vested interests and fiduciary risks regarding the use of public funds, such risks should be mitigated by the design and content of the project.",
+
+            "ProjectID=20404 | Project=UG-PRSC II | Country=Uganda | Donor=WB | Sector=Health, General | Rating=4.0 | EvaluationYear=2009\nEvidence: Uganda's reform program under the Second PRSC will be implemented through efficient and equitable use of public resources, improved governance through cross-cutting public sector reforms, promotion of an enabling environment for rural development, and improved access to services. Risks under the reform program include: institutional and human capacity weaknesses, corruption, and fiduciary risks.",
+
+            "ProjectID=20656 | Project=Vietnam - PRSC IV | Country=Vietnam | Donor=WB | Sector=Agriculture | Rating=5.0 | EvaluationYear=2007\nEvidence: The project supports measures aimed at enhancing transparency and improving governance, including increased disclosure for state budget entities, strengthened accountability through the independence of the State Audit, and improved information systems. While risks exist, the government is taking steps towards more effective anti-corruption policies, and rapidly emerging provincial investment funds could contribute to infrastructure development despite their limited transparency and accountability, which remains a matter of concern.",
+
+            "ProjectID=20645 | Project=Vietnam PRSC III | Country=Vietnam | Donor=WB | Sector=Agriculture | Rating=5.0 | EvaluationYear=2005\nEvidence: In an effort to build modern governance, increased transparency and accountability of public finances, simplified administrative procedures, and steps towards curbing corruption will be pursued. However risks include financial aspects, and governance practices, particularly as it regards the incomplete structural reform, which could jeopardize growth and stability in the long term. And, there is a fiduciary risk associated with this project, if inadequate progress on budget transparency occurs.",
+
+            "ProjectID=19802 | Project=Transition Support Program II | Country=East Timor | Donor=WB | Sector=Other Social Infrastructure & Services | Rating=3.0 | EvaluationYear=2007\nEvidence: The project will facilitate the consolidation of the institutional framework for good governance, improvements in service delivery, increased attention to capacity building requirements in the public sector, and strengthening of public expenditure management capacity. While risks remain, namely, capacity constraints; failure to contain power sector subsidies; corruption; and, unemployment, the project's high priority on capacity building and management should outweigh those risks.",
+
+            "ProjectID=16521 | Project=PSAL | Country=Latvia | Donor=WB | Sector=General Budget Support | Rating=5.0 | EvaluationYear=2001\nEvidence: The PSAL will support the Government's efforts to further reduce the risks and opportunities for corruption in Government and the Judiciary by supporting the challenging and politically difficult task of implementing the country's corruption prevention program. The program will also support the strengthening of transparency and accountability of ministries and subordinated and supervised bodies."
+        ],
+
+        "matched_dataset_rows": [
+            {
+            "project_id": "11580",
+            "project_title": "BF PRSC 2",
+            "country": "Burkina Faso",
+            "donor": "WB",
+            "sector": "Basic Education",
+            "rating": 4.0,
+            "eval_year": 2009
+            },
+            {
+            "project_id": "20404",
+            "project_title": "UG-PRSC II",
+            "country": "Uganda",
+            "donor": "WB",
+            "sector": "Health, General",
+            "rating": 4.0,
+            "eval_year": 2009
+            },
+            {
+            "project_id": "20656",
+            "project_title": "Vietnam - PRSC IV",
+            "country": "Vietnam",
+            "donor": "WB",
+            "sector": "Agriculture",
+            "rating": 5.0,
+            "eval_year": 2007
+            },
+            {
+            "project_id": "20645",
+            "project_title": "Vietnam PRSC III",
+            "country": "Vietnam",
+            "donor": "WB",
+            "sector": "Agriculture",
+            "rating": 5.0,
+            "eval_year": 2005
+            },
+            {
+            "project_id": "19802",
+            "project_title": "Transition Support Program II",
+            "country": "East Timor",
+            "donor": "WB",
+            "sector": "Other Social Infrastructure & Services",
+            "rating": 3.0,
+            "eval_year": 2007
+            },
+            {
+            "project_id": "16521",
+            "project_title": "PSAL",
+            "country": "Latvia",
+            "donor": "WB",
+            "sector": "General Budget Support",
+            "rating": 5.0,
+            "eval_year": 2001
+            }
+        ],
+
+        "refinement_notes": {
+            "support_status": "exact",
+            "normalized_query_type_from": "temporal_risk_analysis",
+            "matching_rule": {
+            "norm_qt": "temporal_analysis",
+            "filters": {
+                "donor": "WB"
+            },
+            "groups": [
+                [
+                "governance",
+                "corruption",
+                "fiduciary",
+                "accountability",
+                "transparency"
+                ],
+                [
+                "risk",
+                "risks",
+                "weakness",
+                "weaknesses",
+                "constraint",
+                "constraints",
+                "failure",
+                "failures"
+                ]
+            ],
+            "n": 6
+            }
+        }
+  },
+  {
+      "sample_id": "S039",
+      "bucket": "HYBRID",
+      "query_type": "hybrid_reasoning",
+      "retrieval_mode": "hybrid_evidence",
+      "answer_style": "grounded_summary",
+      "question": "Identify projects in Ghana that explicitly mention implementation constraints and include associated evaluation years.",
+      "expected_output": {
+          "canonical_answer": [
+          "GH-PRSC 6 DPL (FY08) in Ghana is a WB-funded Business & Other Services project with rating 3.0 and evaluation year 2010; the evidence states that the program faced further delays in carrying out needed reforms in the energy sector and delays in structural reforms aimed at raising productivity."
+          ],
+          "answer_format": "concrete_gold_facts_with_metadata_and_exact_evidence_snippets"
+      },
+      "retrieval_expectations": {
+          "must_use_graph_filters": true,
+          "must_use_vector_search": true,
+          "must_use_temporal_metadata": true,
+          "must_retrieve_evidence_nodes": true,
+          "required_filters": {
+          "country": "Ghana"
+          }
+      },
+      "expected_risk_types": [
+          "implementation capacity"
+      ],
+      "expected_severity_levels": [
+          "medium",
+          "high"
+      ],
+      "required_risk_concepts": [
+          "implementation",
+          "constraint",
+          "delay"
+      ],
+      "grounding_rules": {
+          "require_exact_evidence": true,
+          "require_grounded_entities": true,
+          "forbid_country_inference": true,
+          "forbid_year_inference": true,
+          "forbid_external_knowledge": true
+      },
+      "expected_entities": {
+          "countries": [
+          "Ghana"
+          ],
+          "metadata_fields": [
+          "eval_year"
+          ]
+      },
+      "forbidden_entities": {
+          "countries": [
+          "Nigeria",
+          "India"
+          ]
+      },
+      "original_query_type": "hybrid_reasoning",
+      "reference_contexts": [
+          "ProjectID=14197 | Project=GH-PRSC 6 DPL (FY08) | Country=Ghana | Donor=WB | Sector=Business & Other Services | Rating=3.0 | EvaluationYear=2010\nEvidence: The risk to the program as been identified such as: (1) further delays in carrying out the needed reforms in the energy sector; (2) the large size of the public sector, which might compromise the sustainability of the current economic expansion by limiting private sector growth and by reducing the scope for fiscal management; (3) a possible disconnect between increased health spending and improved health outcomes; (4) delays in structural reforms aimed at raising productivity throughout the economy."
+      ],
+      "matched_dataset_rows": [
+          {
+          "project_id": "14197",
+          "project_title": "GH-PRSC 6 DPL (FY08)",
+          "country": "Ghana",
+          "donor": "WB",
+          "sector": "Business & Other Services",
+          "rating": 3.0,
+          "eval_year": 2010,
+          "match_score": 21
+          }
+      ]
+  },
+  {
+    "sample_id": "S040",
+    "bucket": "HYBRID",
+    "query_type": "temporal_analysis",
+    "retrieval_mode": "hybrid_evidence",
+    "answer_style": "grounded_summary",
+    "question": "Evaluation years associated with implementation delays explicitly mentioned in Transport & Storage projects.",
+    "expected_output": {
+      "canonical_answer": [
+        "RAILWAYS MODERNIZ. I in India is a WB-funded Transport & Storage project with rating 5.0 and evaluation year 1997; the evidence states: \"...ling stock for transporting track material. The project, moreover provides advisory services and training in manpower planning and track related services. The principal risk is in implementation delays. This risk is being minimized by allowing advance procurement of equipment needed to implement renewal work and by selecting as the major project component an...\"",
+        "HIGHWAYS II in Uruguay is a WB-funded Transport & Storage project with rating 5.0 and evaluation year 1993; the evidence states: \"...tion as well as of transport planning and coordination. The procurement phase of the project presents no special risks. Past experience with similar projects in Uruguay shows that delays in project implementation of one or two years were common, mainly because of inadequate project management. To help overcome this problem, the proposed project includes stre...\"",
+        "PORTS in Uruguay is a WB-funded Transport & Storage project with rating 5.0 and evaluation year 1990; the evidence states: \"...he project would improve Uruguay's position in foreign trade and potentially contribute to the country's economic recovery. There are risks inherent in ANP's inexperience with the implementation of a large size port development program, which may result in delays and cost overruns; furthermore, the expected benefits may not be derived from the project if ope...\"",
+        "BIHAR RURAL ROADS in India is a WB-funded Transport & Storage project with rating 2.0 and evaluation year 1991; the evidence states: \"...ween farms and markets and facilitate rural development. Potential risks include the early deterioration of project roads as a result of flooding and inadequate maintenance, and a delay in the realization of agricultural benefits. These risks would be minimized by the implementation of improved construction and maintenance standards and by ensuring that road...\""
+      ],
+      "answer_format": "concrete_gold_facts_with_metadata_and_exact_evidence_snippets"
+    },
+    "retrieval_expectations": {
+      "must_use_graph_filters": true,
+      "must_use_vector_search": true,
+      "must_use_temporal_metadata": true,
+      "must_retrieve_evidence_nodes": true,
+      "required_filters": {
+        "sector": "Transport & Storage"
+      }
+    },
+    "expected_risk_types": [
+      "implementation delays"
+    ],
+    "expected_severity_levels": [
+      "medium",
+      "high"
+    ],
+    "required_risk_concepts": [
+      "implementation",
+      "delay"
+    ],
+    "grounding_rules": {
+      "require_exact_evidence": true,
+      "forbid_external_knowledge": true,
+      "forbid_year_inference": true,
+      "forbid_generalization": true
+    },
+    "expected_entities": {
+      "metadata_fields": [
+        "eval_year"
+      ]
+    },
+    "original_query_type": "temporal_risk_analysis",
+    "reference_contexts": [
+      "ProjectID=15323 | Project=RAILWAYS MODERNIZ. I | Country=India | Donor=WB | Sector=Transport & Storage | Rating=5.0 | EvaluationYear=1997\nEvidence: ...density routes, especially the major trunk routes connecting India's four major cities : New Delhi, Bombay, Madras, and Calcutta and provision of track equipment and rolling stock for transporting track material. The project, moreover provides advisory services and training in manpower planning and track related services. The principal risk is in implementation delays. This risk is being minimized by allowing advance procurement of equipment needed to implement renewal work and by selecting as the major project component an item which is free of the complex design and procurement issues which have characterized recent projects with IR. The Third Railway Modernization Project consists of : (...",
+      "ProjectID=20487 | Project=HIGHWAYS II | Country=Uruguay | Donor=WB | Sector=Transport & Storage | Rating=5.0 | EvaluationYear=1993\nEvidence: ...'s capital and major port, and setting in motion an institutional effort to strenghthen long-term programming and executing capacity of road rehabilitation and reconstruction as well as of transport planning and coordination. The procurement phase of the project presents no special risks. Past experience with similar projects in Uruguay shows that delays in project implementation of one or two years were common, mainly because of inadequate project management. To help overcome this problem, the proposed project includes strenghthening of civil works supervision by an experienced consultant firm. The project will assist the government in reconstructing the most heavily traveled portion of Rou...",
+      "ProjectID=20490 | Project=PORTS | Country=Uruguay | Donor=WB | Sector=Transport & Storage | Rating=5.0 | EvaluationYear=1990\nEvidence: ...rriers. The net effect of these improvements would be reductions in transport costs to users: primarily to consumers of imports and the producers of exports in Uruguay. The project would improve Uruguay's position in foreign trade and potentially contribute to the country's economic recovery. There are risks inherent in ANP's inexperience with the implementation of a large size port development program, which may result in delays and cost overruns; furthermore, the expected benefits may not be derived from the project if operational changes do not occur as new equipment is introduced. The proposed project consists of: (i) acquisition of equipment and modification of an existing wharf for use...",
+      "ProjectID=15222 | Project=BIHAR RURAL ROADS | Country=India | Donor=WB | Sector=Transport & Storage | Rating=2.0 | EvaluationYear=1991\nEvidence: ...ement or strengthening of about 700 km of rural roads in Bihar, and the improvement of routine and periodic road maintenance, which would permit all-weather transport between farms and markets and facilitate rural development. Potential risks include the early deterioration of project roads as a result of flooding and inadequate maintenance, and a delay in the realization of agricultural benefits. These risks would be minimized by the implementation of improved construction and maintenance standards and by ensuring that road construction and improvement works are carried out only where complementary investments take place. The project would provide for the construction, improvement or streng..."
+    ],
+    "matched_dataset_rows": [
+      {
+        "project_id": "15323",
+        "project_title": "RAILWAYS MODERNIZ. I",
+        "country": "India",
+        "donor": "WB",
+        "sector": "Transport & Storage",
+        "rating": 5.0,
+        "eval_year": 1997,
+        "match_score": 9
+      },
+      {
+        "project_id": "20487",
+        "project_title": "HIGHWAYS II",
+        "country": "Uruguay",
+        "donor": "WB",
+        "sector": "Transport & Storage",
+        "rating": 5.0,
+        "eval_year": 1993,
+        "match_score": 9
+      },
+      {
+        "project_id": "20490",
+        "project_title": "PORTS",
+        "country": "Uruguay",
+        "donor": "WB",
+        "sector": "Transport & Storage",
+        "rating": 5.0,
+        "eval_year": 1990,
+        "match_score": 9
+      }
+    ],
+    "refinement_notes": {
+      "support_status": "exact",
+      "normalized_query_type_from": "temporal_risk_analysis",
+      "matching_rule": {
+        "norm_qt": "temporal_analysis",
+        "filters": {
+          "sector": "Transport & Storage"
+        },
+        "groups": [
+          [
+            "implementation"
+          ],
+          [
+            "delay",
+            "delays"
+          ]
+        ],
+        "n": 6
+      }
+    }
+  }
+]

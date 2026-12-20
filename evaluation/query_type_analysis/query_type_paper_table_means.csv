@@ -1,0 +1,19 @@
+Query type,n,Retrieval mode,Faithfulness,Answer Relevancy,Context Precision,Context Recall
+consistency_check,2,Graph-only,0.746,0.8196,0.7311,0.1042
+consistency_check,2,Hybrid,0.8383,0.8182,0.8254,0.3333
+consistency_check,2,Text-only,0.4044,0.3384,0.8918,0.1667
+hybrid_reasoning,6,Graph-only,0.738,0.716,0.6209,0.4752
+hybrid_reasoning,6,Hybrid,0.7714,0.676,0.6504,0.7624
+hybrid_reasoning,6,Text-only,0.3702,0.3738,0.5083,0.5536
+risk_extraction,1,Graph-only,0.8333,0.8755,0.9558,1.0
+risk_extraction,1,Hybrid,0.675,0.6566,0.4061,1.0
+risk_extraction,1,Text-only,0.525,0.0,0.4703,1.0
+risk_synthesis,3,Graph-only,0.8494,0.9297,0.678,0.3
+risk_synthesis,3,Hybrid,0.9148,0.9343,0.7737,0.8222
+risk_synthesis,3,Text-only,0.2824,0.312,0.6552,0.125
+summary,2,Graph-only,0.7512,0.8212,0.8154,0.0833
+summary,2,Hybrid,0.9518,0.9377,0.7257,0.0
+summary,2,Text-only,0.6071,0.6519,0.8511,0.0
+temporal_analysis,6,Graph-only,0.6213,0.7713,0.6512,0.0833
+temporal_analysis,6,Hybrid,0.734,0.8182,0.8144,0.5417
+temporal_analysis,6,Text-only,0.7436,0.7721,0.8201,0.4375

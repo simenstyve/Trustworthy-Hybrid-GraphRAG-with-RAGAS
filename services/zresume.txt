@@ -1,0 +1,5 @@
+cache_service.py : Gère la mémoire rapide (Redis).
+
+vector_service.py : Gère la compréhension textuelle (FAISS).
+
+graph_service.py : Gère les faits et relations (Neo4j).

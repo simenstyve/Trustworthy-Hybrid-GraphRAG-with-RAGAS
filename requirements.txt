@@ -1,0 +1,37 @@
+# --- Framework Web & API ---
+fastapi==0.115.6
+uvicorn[standard]==0.27.0
+pydantic>=2.7.4
+python-dotenv==1.0.0
+
+# --- Orchestration & Agents (LangChain Ecosystem) ---
+# Bloc IA Verrouillé (Pour éviter le backtracking)
+langgraph==0.2.58
+langchain==0.3.11
+langchain-openai>=0.2.10
+langchain-community>=0.3.10
+langsmith>=0.1.147
+
+# --- Bases de Données & Clients ---
+redis==5.0.1
+neo4j==5.16.0
+faiss-cpu==1.7.4
+
+# --- IA, NLP & Calcul ---
+sentence-transformers>=2.7.0
+transformers>=4.40.0
+numpy==1.26.3
+pandas==2.1.4
+openai>=1.54.0
+torch>=2.2.0
+
+# --- Utilitaires ---
+tqdm==4.66.1
+pytest==7.4.4
+httpx==0.26.0
+
+datasets>=2.14.0
+rapidfuzz>=3.0.0
+
+nltk
+rank-bm25

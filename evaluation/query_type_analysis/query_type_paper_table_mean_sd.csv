@@ -1,0 +1,19 @@
+Query type,n,Retrieval mode,Faithfulness,Answer Relevancy,Context Precision,Context Recall
+consistency_check,2,Graph-only,0.7460 ± 0.0449,0.8196 ± 0.0745,0.7311 ± 0.3678,0.1042 ± 0.1473
+consistency_check,2,Hybrid,0.8383 ± 0.0330,0.8182 ± 0.0346,0.8254 ± 0.2106,0.3333 ± 0.2357
+consistency_check,2,Text-only,0.4044 ± 0.5719,0.3384 ± 0.4786,0.8918 ± 0.0263,0.1667 ± 0.2357
+hybrid_reasoning,6,Graph-only,0.7380 ± 0.3025,0.7160 ± 0.3641,0.6209 ± 0.4363,0.4752 ± 0.3537
+hybrid_reasoning,6,Hybrid,0.7714 ± 0.3818,0.6760 ± 0.3574,0.6504 ± 0.4015,0.7624 ± 0.3788
+hybrid_reasoning,6,Text-only,0.3702 ± 0.4146,0.3738 ± 0.4249,0.5083 ± 0.4670,0.5536 ± 0.4583
+risk_extraction,1,Graph-only,0.8333,0.8755,0.9558,1.0000
+risk_extraction,1,Hybrid,0.6750,0.6566,0.4061,1.0000
+risk_extraction,1,Text-only,0.5250,0.0000,0.4703,1.0000
+risk_synthesis,3,Graph-only,0.8494 ± 0.0893,0.9297 ± 0.0167,0.6780 ± 0.3360,0.3000 ± 0.2646
+risk_synthesis,3,Hybrid,0.9148 ± 0.0540,0.9343 ± 0.0221,0.7737 ± 0.1316,0.8222 ± 0.1678
+risk_synthesis,3,Text-only,0.2824 ± 0.4891,0.3120 ± 0.5405,0.6552 ± 0.3348,0.1250 ± 0.2165
+summary,2,Graph-only,0.7512 ± 0.0219,0.8212 ± 0.1670,0.8154 ± 0.2610,0.0833 ± 0.1179
+summary,2,Hybrid,0.9518 ± 0.0328,0.9377 ± 0.0023,0.7257 ± 0.3880,0.0000 ± 0.0000
+summary,2,Text-only,0.6071 ± 0.1515,0.6519 ± 0.2577,0.8511 ± 0.1638,0.0000 ± 0.0000
+temporal_analysis,6,Graph-only,0.6213 ± 0.3538,0.7713 ± 0.3783,0.6512 ± 0.4690,0.0833 ± 0.1291
+temporal_analysis,6,Hybrid,0.7340 ± 0.1612,0.8182 ± 0.2450,0.8144 ± 0.3791,0.5417 ± 0.3151
+temporal_analysis,6,Text-only,0.7436 ± 0.0787,0.7721 ± 0.2564,0.8201 ± 0.3808,0.4375 ± 0.2955

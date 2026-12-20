@@ -1,0 +1,16 @@
+🏁 Tu as fini le moteur !
+Ton graphe est maintenant un système complet capable de :
+
+Se souvenir (Cache Check)
+
+Réfléchir (Planner)
+
+Chercher (Retriever)
+
+Analyser (Analyst)
+
+Rédiger (Reporter)
+
+Vérifier (Guardrail)
+
+Apprendre (Cache Write)
